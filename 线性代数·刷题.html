@@ -1,0 +1,3018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>线性代数 · 刷题（第 1—3 章）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2317395c'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle' fill='white' font-family='serif'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#17395c; --blue:#2a5d9f; --green:#0d6b52; --red:#a8322d; --amber:#9a6a15;
+  --ink:#232a31; --ink2:#4a5560; --muted:#8a939d; --bg:#eef1f6; --card:#fff;
+  --line:#e2e8f0; --line2:#eef2f7; --shadow:0 6px 24px rgba(23,57,92,.10);
+  --ok-bg:#eef8f2; --bad-bg:#fdf0ee;
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; padding:0; }
+body{
+  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.8;
+  font-family:"Times New Roman","Songti SC",SimSun,"宋体",serif;
+  padding-bottom:78px;
+}
+button{ font-family:"Microsoft YaHei","PingFang SC","Heiti SC",sans-serif; cursor:pointer; }
+b{ font-weight:700; }
+i{ font-family:"Times New Roman",Cambria,"Songti SC",serif; font-style:italic; }
+
+/* ---------- header ---------- */
+.top{ position:sticky; top:0; z-index:30; background:linear-gradient(170deg,#1c4270,#17395c 60%,#123051);
+  color:#fff; padding:13px 20px 11px; box-shadow:0 3px 16px rgba(15,40,70,.25); }
+.top .row1{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand{ font-family:"Microsoft YaHei","PingFang SC",sans-serif; font-weight:800; font-size:18px; letter-spacing:.03em; }
+.brand em{ font-style:normal; font-size:11.5px; font-weight:400; color:#a9c2dd; margin-left:9px; letter-spacing:.06em; }
+.chips{ margin-left:auto; display:flex; gap:7px; flex-wrap:wrap; }
+.chip{ background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.16);
+  color:#e8f0f8; border-radius:20px; padding:3px 11px; font-size:12px;
+  font-family:"Microsoft YaHei",sans-serif; white-space:nowrap; }
+.chip b{ color:#fff; font-size:13px; }
+
+/* ---------- toolbar ---------- */
+.bar{ position:sticky; top:57px; z-index:25; background:#f7f9fc; border-bottom:1px solid var(--line);
+  padding:9px 20px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.seg{ display:flex; background:#e8eef6; border-radius:9px; padding:3px; gap:2px; }
+.seg button{ border:0; background:transparent; color:#41505f; padding:5px 11px; border-radius:7px;
+  font-size:13px; font-weight:600; letter-spacing:.02em; }
+.seg button.on{ background:#fff; color:var(--navy); box-shadow:0 1px 4px rgba(23,57,92,.14); }
+.seg button:disabled{ opacity:.4; cursor:not-allowed; }
+.ghost{ border:1px solid var(--line); background:#fff; color:#4a5560; border-radius:9px;
+  padding:6px 12px; font-size:13px; font-weight:600; }
+.ghost:hover{ border-color:#c8d6e4; color:var(--navy); }
+.bar .right{ margin-left:auto; display:flex; gap:8px; align-items:center; }
+
+/* ---------- progress ---------- */
+.prog{ height:3px; background:#dfe7f1; }
+.prog i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#2a5d9f,#0d6b52); transition:width .3s; }
+
+/* ---------- card ---------- */
+.wrap{ max-width:880px; margin:18px auto 0; padding:0 16px; }
+.card{ background:var(--card); border-radius:16px; box-shadow:var(--shadow); padding:22px 24px 18px;
+  border:1px solid #e9eef5; }
+.qhead{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:12px; }
+.qno{ font-family:"Microsoft YaHei",sans-serif; font-weight:800; color:var(--navy); font-size:17px; }
+.tag{ font-family:"Microsoft YaHei",sans-serif; font-size:11.5px; padding:2px 9px; border-radius:6px;
+  background:#eef3fa; color:var(--blue); border:1px solid #dbe6f3; letter-spacing:.02em; }
+.tag.sec{ background:#f3f5f8; color:#5a6673; border-color:#e6eaf0; }
+.tag.multi{ background:#f6f0fb; color:#6b4e9b; border-color:#e8ddf5; }
+.tag.state-ok{ background:var(--ok-bg); color:var(--green); border-color:#cfe8dc; }
+.tag.state-bad{ background:var(--bad-bg); color:var(--red); border-color:#f3d6d2; }
+.qtext{ font-size:17px; line-height:1.95; color:#1f262e; margin:2px 0 14px; }
+.qtext i{ font-size:1.03em; }
+
+/* options */
+.opt{ display:flex; gap:11px; align-items:flex-start; padding:11px 13px; border:1.5px solid var(--line);
+  border-radius:11px; margin-bottom:9px; cursor:pointer; transition:.15s; background:#fff; }
+.opt:hover{ border-color:#b9cde3; background:#fbfcfe; }
+.opt .k{ flex:0 0 26px; height:26px; border-radius:8px; background:#eef3fa; color:#3a5570;
+  font-family:"Microsoft YaHei",sans-serif; font-weight:700; font-size:13px; display:flex;
+  align-items:center; justify-content:center; margin-top:2px; transition:.15s; }
+.opt .v{ flex:1; font-size:16px; line-height:1.7; }
+.opt.sel{ border-color:var(--blue); background:#f4f8fd; }
+.opt.sel .k{ background:var(--blue); color:#fff; }
+.opt.ok{ border-color:var(--green); background:var(--ok-bg); }
+.opt.ok .k{ background:var(--green); color:#fff; }
+.opt.bad{ border-color:var(--red); background:var(--bad-bg); }
+.opt.bad .k{ background:var(--red); color:#fff; }
+.opt.locked{ cursor:default; }
+
+/* actions */
+.acts{ display:flex; gap:9px; align-items:center; margin-top:15px; flex-wrap:wrap; }
+.btn{ border:0; border-radius:10px; padding:9px 20px; font-size:14px; font-weight:700;
+  font-family:"Microsoft YaHei",sans-serif; letter-spacing:.03em; }
+.btn.primary{ background:var(--navy); color:#fff; }
+.btn.primary:hover{ background:#1d4673; }
+.btn.primary:disabled{ background:#c6d2df; cursor:not-allowed; }
+.btn.line{ background:#fff; border:1px solid var(--line); color:#4a5560; }
+.btn.line:hover{ color:var(--navy); border-color:#c8d6e4; }
+.hint{ color:var(--muted); font-size:12.5px; font-family:"Microsoft YaHei",sans-serif; }
+
+/* explanation */
+.exp{ margin-top:14px; border-radius:12px; padding:13px 15px; font-size:15px; line-height:1.85;
+  background:#f7f9fc; border:1px solid #e6ecf3; color:#2f3a45; display:none; }
+.exp.show{ display:block; animation:fade .22s ease; }
+.exp .t{ font-family:"Microsoft YaHei",sans-serif; font-weight:800; font-size:13px; letter-spacing:.05em;
+  margin-bottom:5px; }
+.exp .t.ok{ color:var(--green); } .exp .t.bad{ color:var(--red); }
+@keyframes fade{ from{opacity:0; transform:translateY(-3px);} to{opacity:1; transform:none;} }
+
+/* matrix */
+.mx{ display:inline-block; vertical-align:middle; margin:0 3px; }
+.mx table{ border-collapse:collapse; border-left:1.6px solid #2c3742; border-right:1.6px solid #2c3742; }
+.mx td{ padding:0 7px; text-align:center; font-size:.94em; line-height:1.55; }
+
+/* nav */
+.nav{ max-width:880px; margin:14px auto 0; padding:0 16px; display:flex; gap:10px; align-items:center; }
+.nav .sp{ flex:1; }
+.pg{ font-family:"Microsoft YaHei",sans-serif; font-size:13px; color:#5a6673; }
+
+/* sheet drawer */
+.mask{ position:fixed; inset:0; background:rgba(16,30,48,.42); opacity:0; pointer-events:none;
+  transition:.22s; z-index:40; }
+.mask.on{ opacity:1; pointer-events:auto; }
+.sheet{ position:fixed; right:0; top:0; bottom:0; width:min(380px,88vw); background:#fff; z-index:41;
+  transform:translateX(102%); transition:transform .26s cubic-bezier(.3,.8,.4,1); display:flex; flex-direction:column; }
+.sheet.on{ transform:none; box-shadow:-8px 0 30px rgba(20,40,60,.18); }
+.sheet .h{ padding:16px 18px 10px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px; }
+.sheet .h b{ font-family:"Microsoft YaHei",sans-serif; font-size:15px; color:var(--navy); }
+.sheet .h .x{ margin-left:auto; border:0; background:#f1f4f8; width:30px; height:30px; border-radius:8px; color:#5a6673; font-size:16px; }
+.sheet .bd{ padding:14px 18px; overflow:auto; }
+.grp{ font-family:"Microsoft YaHei",sans-serif; font-size:12px; color:var(--muted); margin:10px 0 7px; letter-spacing:.05em; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:7px; }
+.grid button{ border:1px solid var(--line); background:#fff; height:38px; border-radius:9px;
+  font-family:"Microsoft YaHei",sans-serif; font-size:13px; color:#41505f; }
+.grid button.ok{ background:var(--ok-bg); border-color:#bfe0d0; color:var(--green); }
+.grid button.bad{ background:var(--bad-bg); border-color:#f0ccc7; color:var(--red); }
+.grid button.cur{ outline:2px solid var(--blue); outline-offset:1px; }
+.sheet .f{ padding:12px 18px 16px; border-top:1px solid var(--line); display:flex; gap:8px; }
+
+/* done */
+.done{ text-align:center; padding:40px 20px; }
+.done h2{ font-family:"Microsoft YaHei",sans-serif; color:var(--navy); margin:0 0 8px; }
+.done p{ color:#5a6673; margin:6px 0 18px; }
+
+@media (max-width:640px){
+  .bar{ top:52px; padding:8px 12px; }
+  .wrap{ padding:0 10px; margin-top:12px; }
+  .card{ padding:16px 14px 14px; border-radius:13px; }
+  .qtext{ font-size:16px; }
+  .opt .v{ font-size:15.5px; }
+  .chips{ width:100%; margin-left:0; }
+  .seg button{ padding:5px 8px; font-size:12.5px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="row1">
+    <div class="brand">线性代数 · 刷题<em>第 1—3 章 · 单选 &amp; 多选</em></div>
+    <div class="chips">
+      <div class="chip">已答 <b id="c-done">0</b>/<span id="c-all">0</span></div>
+      <div class="chip">正确率 <b id="c-rate">—</b></div>
+      <div class="chip">错题 <b id="c-wrong">0</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="bar">
+  <div class="seg" id="seg-ch">
+    <button data-ch="0" class="on">全部</button>
+    <button data-ch="1">第 1 章</button>
+    <button data-ch="2">第 2 章</button>
+    <button data-ch="3">第 3 章</button>
+  </div>
+  <div class="seg" id="seg-type">
+    <button data-type="all" class="on">全部题型</button>
+    <button data-type="single">单选</button>
+    <button data-type="multi">多选</button>
+  </div>
+  <div class="right">
+    <button class="ghost" id="btn-wrong">错题本</button>
+    <button class="ghost" id="btn-sheet">答题卡</button>
+  </div>
+</div>
+<div class="prog"><i id="progbar"></i></div>
+
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="qhead" id="qhead"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <div class="acts" id="acts"></div>
+    <div class="exp" id="exp"></div>
+  </div>
+  <div class="card done" id="empty" style="display:none">
+    <h2>这个筛选下没有题目</h2>
+    <p>换个章节或题型；如果是「错题本」，说明暂时没有错题。</p>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="btn line" id="btn-prev">← 上一题</button>
+  <div class="sp"></div>
+  <div class="pg" id="pg">1 / 1</div>
+  <div class="sp"></div>
+  <button class="btn line" id="btn-next">下一题 →</button>
+</div>
+
+<div class="mask" id="mask"></div>
+<div id="boot-error" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99;
+  background:#fdf0ee;border:1px solid #f0ccc7;color:#a8322d;padding:10px 14px;border-radius:10px;
+  font-family:'Microsoft YaHei',sans-serif;font-size:13px;"></div>
+<div class="sheet" id="sheet">
+  <div class="h"><b>答题卡</b><span class="pg" id="sheet-sub"></span><button class="x" id="btn-close">✕</button></div>
+  <div class="bd" id="sheet-body"></div>
+  <div class="f">
+    <button class="btn line" id="btn-reset" style="flex:1">清空记录</button>
+    <button class="btn primary" id="btn-continue" style="flex:1">继续答题</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+{
+"id": "1-01",
+"ch": 1,
+"sec": "1.1.1",
+"type": "single",
+"q": "下列数集中，**不是**数域的是（　）．",
+"o": [
+"$\\mathbb{Q}$（有理数集）",
+"$\\mathbb{R}$（实数集）",
+"$\\mathbb{Z}$（整数集）",
+"$\\mathbb{C}$（复数集）"
+],
+"a": [
+2
+],
+"e": "数域要求对加、减、乘、除（除数非零）都封闭。$\\mathbb{Z}$ 中 $1\\div2=\\frac12\\notin\\mathbb{Z}$，除法不封闭，所以不是数域。"
+},
+{
+"id": "1-02",
+"ch": 1,
+"sec": "1.1.1",
+"type": "multi",
+"q": "一个数域 $F$ 必须对下列哪些运算封闭？（多选）",
+"o": [
+"加法",
+"乘法",
+"除法（除数非零）",
+"开平方"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "数域的定义要求对加、减、乘、除四种运算封闭（减法是加法的逆，可并入加法）。开平方不要求：例如 $2\\in\\mathbb{Q}$，但 $\\sqrt2\\notin\\mathbb{Q}$。"
+},
+{
+"id": "1-03",
+"ch": 1,
+"sec": "1.1.1",
+"type": "single",
+"q": "在 $F=\\{a+b\\sqrt2\\mid a,b\\in\\mathbb{Q}\\}$ 中，$\\dfrac{1}{1+\\sqrt2}$ 等于（　）．",
+"o": [
+"$\\sqrt2-1$",
+"$1-\\sqrt2$",
+"$\\dfrac{1-\\sqrt2}{2}$",
+"$1+\\sqrt2$"
+],
+"a": [
+0
+],
+"e": "分子有理化：$\\dfrac{1}{1+\\sqrt2}=\\dfrac{1-\\sqrt2}{(1+\\sqrt2)(1-\\sqrt2)}=\\dfrac{1-\\sqrt2}{1-2}=\\sqrt2-1$。这也说明“除法封闭”要靠有理化来验证。"
+},
+{
+"id": "1-04",
+"ch": 1,
+"sec": "1.1.2",
+"type": "single",
+"q": "设 $\\alpha=(1,2,2)^T$，$\\beta=(2,-1,0)^T$，则内积 $\\langle\\alpha,\\beta\\rangle$ 等于（　）．",
+"o": [
+"$0$",
+"$2$",
+"$-2$",
+"$4$"
+],
+"a": [
+0
+],
+"e": "$\\langle\\alpha,\\beta\\rangle=1\\times2+2\\times(-1)+2\\times0=0$，故 $\\alpha\\perp\\beta$。"
+},
+{
+"id": "1-05",
+"ch": 1,
+"sec": "1.1.2",
+"type": "single",
+"q": "向量 $\\alpha=(1,2,2)^T$ 的长度 $\\|\\alpha\\|$ 等于（　）．",
+"o": [
+"$3$",
+"$5$",
+"$\\sqrt5$",
+"$9$"
+],
+"a": [
+0
+],
+"e": "$\\|\\alpha\\|=\\sqrt{1^2+2^2+2^2}=\\sqrt9=3$。注意是“平方和再开方”，不是直接相加。"
+},
+{
+"id": "1-06",
+"ch": 1,
+"sec": "1.1.2",
+"type": "single",
+"q": "设 $\\alpha=(1,0)^T$，$\\beta=(1,1)^T$，则 $\\alpha$ 与 $\\beta$ 的夹角为（　）．",
+"o": [
+"$30^\\circ$",
+"$45^\\circ$",
+"$60^\\circ$",
+"$90^\\circ$"
+],
+"a": [
+1
+],
+"e": "$\\langle\\alpha,\\beta\\rangle=1$，$\\|\\alpha\\|=1$，$\\|\\beta\\|=\\sqrt2$，$\\cos\\theta=\\dfrac{1}{\\sqrt2}=\\dfrac{\\sqrt2}{2}$，故 $\\theta=45^\\circ$。"
+},
+{
+"id": "1-07",
+"ch": 1,
+"sec": "1.1.2",
+"type": "multi",
+"q": "关于 $n$ 维向量的内积与长度，下列结论**正确**的有（多选）",
+"o": [
+"$\\langle\\alpha,\\beta\\rangle=\\langle\\beta,\\alpha\\rangle$",
+"$\\langle k\\alpha,\\beta\\rangle=k\\langle\\alpha,\\beta\\rangle$",
+"$\\|\\alpha+\\beta\\|=\\|\\alpha\\|+\\|\\beta\\|$",
+"$\\langle\\alpha,\\alpha\\rangle\\ge0$，且等于 $0$ 当且仅当 $\\alpha=0$"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "内积满足交换律与线性（对第一变元），且 $\\langle\\alpha,\\alpha\\rangle=\\|\\alpha\\|^2\\ge0$。但长度**不满足**三角等号：一般只有 $\\|\\alpha+\\beta\\|\\le\\|\\alpha\\|+\\|\\beta\\|$，例如 $\\alpha=(1,0)$、$\\beta=(-1,0)$ 时左边为 $0$。"
+},
+{
+"id": "1-08",
+"ch": 1,
+"sec": "1.1.2",
+"type": "single",
+"q": "与 $\\alpha=(3,4)^T$ 同向的单位向量是（　）．",
+"o": [
+"$\\left(\\dfrac35,\\dfrac45\\right)^T$",
+"$\\left(\\dfrac45,\\dfrac35\\right)^T$",
+"$(3,4)^T$",
+"$\\left(-\\dfrac35,-\\dfrac45\\right)^T$"
+],
+"a": [
+0
+],
+"e": "$\\|\\alpha\\|=5$，同向单位向量为 $\\dfrac{1}{5}(3,4)^T=\\left(\\dfrac35,\\dfrac45\\right)^T$。选项 D 是反向的单位向量。"
+},
+{
+"id": "1-09",
+"ch": 1,
+"sec": "1.1.3",
+"type": "single",
+"q": "直线 $2x-3y+1=0$ 的一个法向量是（　）．",
+"o": [
+"$(2,-3)$",
+"$(3,2)$",
+"$(2,3)$",
+"$(-2,-3)$"
+],
+"a": [
+0
+],
+"e": "一般式 $Ax+By+C=0$ 的法向量就是 $(A,B)=(2,-3)$；而 $(3,2)$ 是它的**方向**向量。法向量与方向向量垂直，两者可以互换使用（垂直时互换）。"
+},
+{
+"id": "1-10",
+"ch": 1,
+"sec": "1.1.3",
+"type": "single",
+"q": "过点 $P(1,2)$ 且与直线 $2x-3y+1=0$ **垂直**的直线方程是（　）．",
+"o": [
+"$3x+2y-7=0$",
+"$2x-3y+4=0$",
+"$3x-2y+1=0$",
+"$2x+3y-8=0$"
+],
+"a": [
+0
+],
+"e": "原直线法向量 $(2,-3)$ 就是所求直线的方向向量，故其法向量可取 $(3,2)$：$3(x-1)+2(y-2)=0$，即 $3x+2y-7=0$。把 $P(1,2)$ 代入验证：$3+4-7=0$ ✓。"
+},
+{
+"id": "1-11",
+"ch": 1,
+"sec": "1.1.3",
+"type": "multi",
+"q": "设直线 $l_1:A_1x+B_1y+C_1=0$，$l_2:A_2x+B_2y+C_2=0$，下列说法的**正确**的有（多选）",
+"o": [
+"$l_1\\parallel l_2$（不重合）$\\iff$ 方程组无解",
+"$l_1$ 与 $l_2$ 相交于一点 $\\iff$ 方程组有唯一解",
+"$l_1$ 与 $l_2$ 重合 $\\iff$ 方程组有无穷多解",
+"只要 $A_1B_2=A_2B_1$，两直线就一定重合"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "两直线对应二元一次方程组，三种位置关系恰好对应三种解。$A_1B_2=A_2B_1$ 只说明两条直线**平行或重合**，还要看常数项是否成比例才能区分。"
+},
+{
+"id": "1-12",
+"ch": 1,
+"sec": "1.1.3",
+"type": "single",
+"q": "直线 $2x-3y+1=0$ 与 $4x-6y+3=0$ 的位置关系是（　）．",
+"o": [
+"相交于一点",
+"平行",
+"重合",
+"无法判断"
+],
+"a": [
+1
+],
+"e": "系数成比例：$2:4=(-3):(-6)$，但常数项不成比例：$1:3\\ne2:4$，故两直线平行（无公共点）。"
+},
+{
+"id": "1-13",
+"ch": 1,
+"sec": "1.1.4",
+"type": "single",
+"q": "平面 $x+y+z=1$ 的一个法向量是（　）．",
+"o": [
+"$(1,1,1)$",
+"$(1,1,-1)$",
+"$(1,-1,1)$",
+"$(0,0,1)$"
+],
+"a": [
+0
+],
+"e": "一般式 $Ax+By+Cz+D=0$ 的法向量为 $(A,B,C)=(1,1,1)$。"
+},
+{
+"id": "1-14",
+"ch": 1,
+"sec": "1.1.4",
+"type": "single",
+"q": "过三点 $A(1,0,0)$、$B(0,1,0)$、$C(0,0,1)$ 的平面方程是（　）．",
+"o": [
+"$x+y+z=1$",
+"$x+y+z=3$",
+"$x-y+z=1$",
+"$xyz=1$"
+],
+"a": [
+0
+],
+"e": "把三点分别代入 $Ax+By+Cz+D=0$ 得 $A=D$、$B=D$、$C=D$，取 $D=-1$ 即 $x+y+z=1$。也可用截距式：$\\dfrac{x}{1}+\\dfrac{y}{1}+\\dfrac{z}{1}=1$。"
+},
+{
+"id": "1-15",
+"ch": 1,
+"sec": "1.1.4",
+"type": "single",
+"q": "直线 $\\dfrac{x-1}{1}=\\dfrac{y-1}{1}=\\dfrac{z-1}{1}$ 的方向向量是（　）．",
+"o": [
+"$(1,1,1)$",
+"$(1,1,-1)$",
+"$(1,0,0)$",
+"$(0,0,0)$"
+],
+"a": [
+0
+],
+"e": "点向式 $\\dfrac{x-x_0}{l}=\\dfrac{y-y_0}{m}=\\dfrac{z-z_0}{n}$ 中 $(l,m,n)$ 就是方向向量，本题为 $(1,1,1)$；这条直线过点 $(1,1,1)$ 且过原点，即 $x=y=z$。"
+},
+{
+"id": "1-16",
+"ch": 1,
+"sec": "1.1.4",
+"type": "single",
+"q": "直线方向向量 $s$ 与平面法向量 $n$ 满足 $s\\cdot n=0$ 时，直线与平面的关系是（　）．",
+"o": [
+"平行（或直线在平面内）",
+"一定相交于一点",
+"一定垂直",
+"无法判断"
+],
+"a": [
+0
+],
+"e": "$s\\perp n$ 说明直线“贴着”平面走，可能与平面平行，也可能整条直线落在平面内；要区分需再取直线上一点代入平面方程。"
+},
+{
+"id": "1-17",
+"ch": 1,
+"sec": "1.2.1",
+"type": "single",
+"q": "方程组 $\\lambda x+y=1$，$x+\\lambda y=1$ 在 $\\lambda=-1$ 时（　）．",
+"o": [
+"有唯一解",
+"无解",
+"有无穷多解",
+"解为 $(1,1)$"
+],
+"a": [
+1
+],
+"e": "$\\lambda=-1$ 时两方程为 $-x+y=1$ 与 $x-y=1$，即 $x-y=-1$ 与 $x-y=1$，互相矛盾，无解。（几何上：两条平行直线。）"
+},
+{
+"id": "1-18",
+"ch": 1,
+"sec": "1.2.1",
+"type": "single",
+"q": "对二元一次方程组，若系数行列式 $D=0$ 而 $D_1\\ne0$，则方程组（　）．",
+"o": [
+"有唯一解",
+"无解",
+"有无穷多解",
+"有无穷多解且含一个自由参数"
+],
+"a": [
+1
+],
+"e": "$D=0$ 说明两直线平行或重合；$D_1\\ne0$ 说明常数项与系数不成比例，即平行而不重合，故无解。"
+},
+{
+"id": "1-19",
+"ch": 1,
+"sec": "1.2.1",
+"type": "multi",
+"q": "关于二元一次方程组与两条直线的位置关系，**正确**的有（多选）",
+"o": [
+"唯一解 $\\iff$ 两直线相交",
+"无解 $\\iff$ 两直线平行",
+"无穷多解 $\\iff$ 两直线重合",
+"若 $D\\ne0$，两直线一定重合"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "一一对应正是“方程组的几何意义”。$D\\ne0$ 意味着系数矩阵可逆，两直线**相交**唯一一点，不是重合。"
+},
+{
+"id": "1-20",
+"ch": 1,
+"sec": "1.2.2",
+"type": "single",
+"q": "三个三元一次方程（三张平面）对应方程组有**唯一解**，其几何含义是（　）．",
+"o": [
+"三张平面交于一点",
+"三张平面交于一条直线",
+"三张平面两两平行",
+"三张平面重合"
+],
+"a": [
+0
+],
+"e": "唯一解＝三张平面有且只有一个公共点；交于一条直线对应“无穷多解（1 个自由参数）”。"
+},
+{
+"id": "1-21",
+"ch": 1,
+"sec": "1.2.2",
+"type": "single",
+"q": "方程组 $x_1+x_2+x_3=6$，$x_1+2x_2+3x_3=14$，$x_1+4x_2+9x_3=36$ 的解是（　）．",
+"o": [
+"$(1,2,3)^T$",
+"$(3,2,1)^T$",
+"$(1,1,4)^T$",
+"$(2,2,2)^T$"
+],
+"a": [
+0
+],
+"e": "代入验证：$1+2+3=6$ ✓，$1+4+9=14$ ✓，$1+8+27=36$ ✓。该系数行列式是三阶范德蒙德行列式，值为 $2\\ne0$，故解唯一。"
+},
+{
+"id": "1-22",
+"ch": 1,
+"sec": "1.2.3",
+"type": "single",
+"q": "用甲（含 $X\\,20\\%$、$Y\\,50\\%$）、乙（$40\\%$、$30\\%$）、丙（$10\\%$、$20\\%$）三种原液配 $100$ kg 混合液，使含 $X\\,21\\%$、$Y\\,29\\%$，则甲取（　）kg．",
+"o": [
+"$10$",
+"$20$",
+"$30$",
+"$50$"
+],
+"a": [
+1
+],
+"e": "设甲、乙、丙各 $x,y,z$ kg：$x+y+z=100$，$0.2x+0.4y+0.1z=21$，$0.5x+0.3y+0.2z=29$。解得 $x=20$，$y=30$，$z=50$。"
+},
+{
+"id": "1-23",
+"ch": 1,
+"sec": "1.2.4",
+"type": "single",
+"q": "$m$ 个方程、$n$ 个未知量的线性方程组 $Ax=b$，其**增广矩阵**是（　）．",
+"o": [
+"$m\\times n$ 矩阵",
+"$m\\times(n+1)$ 矩阵",
+"$(m+1)\\times n$ 矩阵",
+"$n\\times m$ 矩阵"
+],
+"a": [
+1
+],
+"e": "把常数列 $b$ 添到系数矩阵 $A$ 的**右边**（多一列），得 $m\\times(n+1)$ 的增广矩阵 $[A\\mid b]$。"
+},
+{
+"id": "1-24",
+"ch": 1,
+"sec": "1.2.4",
+"type": "single",
+"q": "对线性方程组施行下列哪种操作会改变解集？（　）",
+"o": [
+"交换两个方程的位置",
+"把某个方程乘以非零数 $k$",
+"把一个方程的 $k$ 倍加到另一个方程",
+"把某个方程的两边同时平方"
+],
+"a": [
+3
+],
+"e": "前三种就是初等行变换，保持同解；平方是非线性操作，会引入增根或改变解集，绝不允许。"
+},
+{
+"id": "1-25",
+"ch": 1,
+"sec": "1.2.4",
+"type": "single",
+"q": "关于 $n$ 元齐次线性方程组 $Ax=0$，下列说法正确的是（　）．",
+"o": [
+"它一定没有解",
+"它一定有零解，可能还有非零解",
+"它一定有唯一解",
+"它一定有非零解"
+],
+"a": [
+1
+],
+"e": "$x=0$ 永远满足 $Ax=0$，故齐次方程组**必有零解**；是否有非零解要看 $rank\\,A$ 是否小于 $n$，因此不能一概而论。"
+},
+{
+"id": "1-26",
+"ch": 1,
+"sec": "1.2.4",
+"type": "multi",
+"q": "关于同解方程组，**正确**的有（多选）",
+"o": [
+"两个方程组的解集完全相同，就称它们同解",
+"对增广矩阵做初等行变换，解集不变",
+"两个同解方程组，它们的增广矩阵一定相等",
+"在解方程组时，允许交换两个方程的位置"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "同解只看解集，不看形式：增广矩阵可以完全不同（例如前者是后者的初等变换结果）。初等行变换（含交换两行）保解集，是消元法的理论依据。"
+},
+{
+"id": "2-01",
+"ch": 2,
+"sec": "2.1",
+"type": "single",
+"q": "设 $A$ 为 $3\\times4$ 矩阵，$B$ 为 $4\\times2$ 矩阵，则 $AB$ 是（　）．",
+"o": [
+"$3\\times2$ 矩阵",
+"$2\\times3$ 矩阵",
+"$4\\times4$ 矩阵",
+"不能相乘"
+],
+"a": [
+0
+],
+"e": "可乘条件是“左列数＝右行数”（$4=4$ ✓），结果的型为“左行数 × 右列数”＝$3\\times2$。"
+},
+{
+"id": "2-02",
+"ch": 2,
+"sec": "2.1",
+"type": "single",
+"q": "关于单位矩阵 $E$，正确的是（　）．",
+"o": [
+"$EA=AE=A$（同阶时）",
+"$E$ 的行列式为 $0$",
+"$E$ 不可逆",
+"$E$ 的元素全为 $1$"
+],
+"a": [
+0
+],
+"e": "$E$ 主对角线为 $1$、其余为 $0$，是乘法单位元：$EA=AE=A$；$|E|=1\\ne0$，故可逆且 $E^{-1}=E$。"
+},
+{
+"id": "2-03",
+"ch": 2,
+"sec": "2.1",
+"type": "single",
+"q": "若 $A$ 为 $n$ 阶反对称矩阵（$A^T=-A$），则（　）．",
+"o": [
+"$a_{ii}=0$，且 $|A|=0$（$n$ 为奇数时）",
+"$a_{ii}$ 可以为任意数",
+"$A$ 一定可逆",
+"$A$ 一定是对角矩阵"
+],
+"a": [
+0
+],
+"e": "由 $a_{ii}=-a_{ii}$ 得 $a_{ii}=0$；又 $|A|=|A^T|=|-A|=(-1)^n|A|$，$n$ 为奇数时得 $|A|=-|A|$，故 $|A|=0$（不可逆）。"
+},
+{
+"id": "2-04",
+"ch": 2,
+"sec": "2.1",
+"type": "multi",
+"q": "下列矩阵中，与“对角矩阵”有关的正确说法有（多选）",
+"o": [
+"对角矩阵相加、相乘仍是对角矩阵",
+"数量矩阵 $kE$ 与任意同阶矩阵可交换",
+"上三角矩阵的乘积仍是上三角矩阵",
+"对称矩阵一定是对角矩阵"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "对角、三角矩阵对加法和乘法封闭；$kE$ 是“万能交换”的矩阵。对称矩阵只要求 $a_{ij}=a_{ji}$，如 $\\left[1\\ 2;\\ 2\\ 1\\right]$ 对称但不是对角矩阵。"
+},
+{
+"id": "2-05",
+"ch": 2,
+"sec": "2.2",
+"type": "single",
+"q": "设 $A=\\left[1\\ 2;\\ 3\\ 4\\right]$，$B=\\left[1\\ 0;\\ 0\\ 1\\right]$，则 $AB$ 等于（　）．",
+"o": [
+"$\\left[1\\ 2;\\ 3\\ 4\\right]$",
+"$\\left[1\\ 0;\\ 0\\ 1\\right]$",
+"$\\left[2\\ 4;\\ 6\\ 8\\right]$",
+"$\\left[3\\ 6;\\ 4\\ 8\\right]$"
+],
+"a": [
+0
+],
+"e": "$B=E$ 是乘法单位元，故 $AB=A$。"
+},
+{
+"id": "2-06",
+"ch": 2,
+"sec": "2.2",
+"type": "single",
+"q": "$A=\\left[1\\ 1;\\ 0\\ 1\\right]$，$B=\\left[1\\ 2;\\ 1\\ 3\\right]$，则 $AB$ 与 $BA$（　）．",
+"o": [
+"相等",
+"不相等，说明矩阵乘法不满足交换律",
+"只有当 $A,B$ 可逆时才相等",
+"$AB=O$"
+],
+"a": [
+1
+],
+"e": "$AB=\\left[2\\ 5;\\ 1\\ 3\\right]$，$BA=\\left[1\\ 3;\\ 1\\ 4\\right]$，两者不等。一般 $AB\\ne BA$，这是矩阵与数的最大区别之一。"
+},
+{
+"id": "2-07",
+"ch": 2,
+"sec": "2.2",
+"type": "single",
+"q": "若 $AB=O$，则（　）．",
+"o": [
+"一定有 $A=O$ 或 $B=O$",
+"可能有 $A\\ne O$ 且 $B\\ne O$",
+"一定有 $BA=O$",
+"$A,B$ 都不可逆"
+],
+"a": [
+1
+],
+"e": "反例：$A=\\left[0\\ 1;\\ 0\\ 0\\right]$，$B=\\left[1\\ 0;\\ 0\\ 0\\right]$，则 $AB=O$，但 $A,B$ 都不为零矩阵。这被称为“零因子”，是矩阵没有消去律的原因。"
+},
+{
+"id": "2-08",
+"ch": 2,
+"sec": "2.2",
+"type": "single",
+"q": "设 $A=\\left[1\\ 1;\\ 0\\ 1\\right]$，则 $A^n$ 等于（　）．",
+"o": [
+"$\\left[1\\ n;\\ 0\\ 1\\right]$",
+"$\\left[1\\ 1;\\ 0\\ n\\right]$",
+"$\\left[n\\ n;\\ 0\\ n\\right]$",
+"$\\left[1\\ 0;\\ 0\\ 1\\right]$"
+],
+"a": [
+0
+],
+"e": "令 $N=\\left[0\\ 1;\\ 0\\ 0\\right]$，则 $A=E+N$ 且 $N^2=O$，由二项式定理 $A^n=E+nN=\\left[1\\ n;\\ 0\\ 1\\right]$。"
+},
+{
+"id": "2-09",
+"ch": 2,
+"sec": "2.2",
+"type": "single",
+"q": "设 $A=\\left[1\\ 1\\ 0;\\ 0\\ 1\\ 1;\\ 0\\ 0\\ 1\\right]$，则 $A^n$ 的 $(1,3)$ 元为（　）．",
+"o": [
+"$\\dfrac{n(n-1)}{2}$",
+"$n$",
+"$n^2$",
+"$1$"
+],
+"a": [
+0
+],
+"e": "$A=E+N$，$N$ 为严格上三角且 $N^3=O$，故 $A^n=E+nN+\\dfrac{n(n-1)}{2}N^2$，$N^2$ 只在 $(1,3)$ 处为 $1$，所以该元为 $\\dfrac{n(n-1)}{2}$。"
+},
+{
+"id": "2-10",
+"ch": 2,
+"sec": "2.2",
+"type": "single",
+"q": "$(AB)^T$ 等于（　）．",
+"o": [
+"$A^TB^T$",
+"$B^TA^T$",
+"$AB$",
+"$BA$"
+],
+"a": [
+1
+],
+"e": "转置对乘积**反序**：$(AB)^T=B^TA^T$。这是“穿脱原理”在转置上的体现——先穿的后脱。"
+},
+{
+"id": "2-11",
+"ch": 2,
+"sec": "2.2",
+"type": "single",
+"q": "设 $A$ 为 $3\\times2$ 矩阵，$B$ 为 $2\\times3$ 矩阵，则 $(AB)^T$ 与 $B^TA^T$ 的型分别为（　）．",
+"o": [
+"都是 $3\\times3$",
+"$AB$ 为 $3\\times3$，$B^TA^T$ 为 $3\\times3$（相等）",
+"$2\\times2$ 与 $3\\times3$",
+"无法比较"
+],
+"a": [
+0
+],
+"e": "$AB$ 是 $3\\times3$，转置后仍是 $3\\times3$；$B^T$ 是 $3\\times2$、$A^T$ 是 $2\\times3$，乘积也是 $3\\times3$，且两者相等。"
+},
+{
+"id": "2-12",
+"ch": 2,
+"sec": "2.2",
+"type": "multi",
+"q": "矩阵运算中，**一定成立**的有（多选）",
+"o": [
+"$(A+B)+C=A+(B+C)$",
+"$A(B+C)=AB+AC$",
+"$(AB)C=A(BC)$",
+"$AB=BA$"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "加法结合律、乘法分配律、乘法结合律都成立；交换律**不成立**（反例见 2-06）。"
+},
+{
+"id": "2-13",
+"ch": 2,
+"sec": "2.2",
+"type": "single",
+"q": "若 $A$ 为 $n$ 阶矩阵，$f(x)=x^2-3x+2$，则 $f(A)$ 等于（　）．",
+"o": [
+"$A^2-3A+2E$",
+"$A^2-3A+2$",
+"$A^2-3A$",
+"$A^2-3A+2I_n$ 与 $A^2-3A+2E$ 不同"
+],
+"a": [
+0
+],
+"e": "矩阵多项式的常数项必须乘单位矩阵：$f(A)=A^2-3A+2E$。写 $A^2-3A+2$ 是“矩阵加数”，没有定义。"
+},
+{
+"id": "2-14",
+"ch": 2,
+"sec": "2.3",
+"type": "multi",
+"q": "下列属于初等行变换的有（多选）",
+"o": [
+"交换两行",
+"某行乘以非零常数 $k$",
+"某行的 $k$ 倍加到另一行",
+"某行乘以 $0$"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "初等变换的三种：换行、倍乘（乘数**非零**）、倍加。乘 $0$ 会把整行抹掉，不可逆，不属于初等变换。"
+},
+{
+"id": "2-15",
+"ch": 2,
+"sec": "2.3",
+"type": "single",
+"q": "用初等矩阵 $P$ **左乘**矩阵 $A$，相当于对 $A$ 做（　）．",
+"o": [
+"与 $P$ 相同的行变换",
+"与 $P$ 相同的列变换",
+"转置",
+"求逆"
+],
+"a": [
+0
+],
+"e": "口诀：**左乘做行变换，右乘做列变换**。$PA$ 与构造 $P$ 时对 $E$ 做的操作一致。"
+},
+{
+"id": "2-16",
+"ch": 2,
+"sec": "2.3",
+"type": "single",
+"q": "设 $Q$ 是把 $E$ 的第 $3$ 行加到第 $2$ 行得到的初等矩阵，则 $AQ$ 相当于（　）．",
+"o": [
+"把 $A$ 的第 $2$ 列加到第 $3$ 列",
+"把 $A$ 的第 $3$ 列加到第 $2$ 列",
+"把 $A$ 的第 $2$ 行加到第 $3$ 行",
+"把 $A$ 的第 $3$ 行加到第 $2$ 行"
+],
+"a": [
+0
+],
+"e": "右乘做**列**变换，且“第 $3$ 行加到第 $2$ 行”在列上表现为“第 $2$ 列加到第 $3$ 列”。可验证：$(AQ)_{ij}=A_{ij}+A_{i2}\\delta_{j3}$。"
+},
+{
+"id": "2-17",
+"ch": 2,
+"sec": "2.3",
+"type": "single",
+"q": "$E_{ij}(k)$（第 $j$ 行的 $k$ 倍加到第 $i$ 行）的逆矩阵是（　）．",
+"o": [
+"$E_{ij}(-k)$",
+"$E_{ij}(k)$",
+"$E_{ji}(k)$",
+"$-E_{ij}(k)$"
+],
+"a": [
+0
+],
+"e": "“加 $k$ 倍”的逆是“加 $-k$ 倍”。另外 $E_{ij}^{-1}=E_{ij}$，$E_i(k)^{-1}=E_i(1/k)$。"
+},
+{
+"id": "2-18",
+"ch": 2,
+"sec": "2.3",
+"type": "single",
+"q": "关于行最简形，正确的是（　）．",
+"o": [
+"主元全为 $1$，且主元所在列的其余元素为 $0$",
+"主元可以不为 $1$",
+"非零行可以不在上面",
+"主元所在列下方必须为 $0$，上方可以不为 $0$"
+],
+"a": [
+0
+],
+"e": "行最简形比行阶梯形要求更严：主元为 $1$，且**主元列的上下都要为 $0$**。"
+},
+{
+"id": "2-19",
+"ch": 2,
+"sec": "2.3",
+"type": "single",
+"q": "两个同型矩阵 $A$ 与 $B$ 等价的充要条件是（　）．",
+"o": [
+"$|A|=|B|$",
+"$rank\\,A=rank\\,B$",
+"$A=B$",
+"特征值相同"
+],
+"a": [
+1
+],
+"e": "初等变换不改变秩，且秩相同的同型矩阵都能化成同一个标准形 $\\left[E_r\\ O;\\ O\\ O\\right]$，故等价 $\\iff$ 秩相同。"
+},
+{
+"id": "2-20",
+"ch": 2,
+"sec": "2.3",
+"type": "single",
+"q": "$3\\times4$ 矩阵 $A$ 的秩为 $2$，则它的等价标准形是（　）．",
+"o": [
+"$\\left[E_2\\ O;\\ O\\ O\\right]$（$3\\times4$）",
+"$E_2$",
+"$\\left[E_3\\ O\\right]$",
+"零矩阵"
+],
+"a": [
+0
+],
+"e": "等价标准形是“左上角放 $E_r$、其余全零”，型与原矩阵一致（$3\\times4$），其中 $r=rank\\,A=2$。"
+},
+{
+"id": "2-21",
+"ch": 2,
+"sec": "2.4",
+"type": "single",
+"q": "$\\left|3\\ 1;\\ 2\\ 4\\right|$ 等于（　）．",
+"o": [
+"$10$",
+"$12$",
+"$14$",
+"$2$"
+],
+"a": [
+0
+],
+"e": "二阶行列式：$3\\times4-1\\times2=12-2=10$。"
+},
+{
+"id": "2-22",
+"ch": 2,
+"sec": "2.4",
+"type": "single",
+"q": "排列 $365412$ 的逆序数是（　）．",
+"o": [
+"$9$",
+"$10$",
+"$11$",
+"$13$"
+],
+"a": [
+2
+],
+"e": "逐个统计“前面比它大”的个数：$3:0$，$6:0$，$5:1$，$4:2$，$1:4$，$2:4$，合计 $11$，为奇排列。"
+},
+{
+"id": "2-23",
+"ch": 2,
+"sec": "2.4",
+"type": "single",
+"q": "$n$ 阶行列式的展开式共有（　）项．",
+"o": [
+"$n$",
+"$n^2$",
+"$n!$",
+"$2^n$"
+],
+"a": [
+2
+],
+"e": "每一项取自不同行、不同列的 $n$ 个元素，取法数＝$n$ 个列标的全排列数＝$n!$。"
+},
+{
+"id": "2-24",
+"ch": 2,
+"sec": "2.4",
+"type": "single",
+"q": "在四阶行列式 $|a_{ij}|$ 中，$a_{12}a_{24}a_{31}a_{43}$ 这一项的符号是（　）．",
+"o": [
+"$+1$",
+"$-1$",
+"$0$",
+"不是行列式中的项"
+],
+"a": [
+1
+],
+"e": "行标排成 $1,2,3,4$ 后列标排列为 $2413$，$\\tau=0+0+2+1=3$，故符号为 $(-1)^3=-1$。"
+},
+{
+"id": "2-25",
+"ch": 2,
+"sec": "2.4",
+"type": "single",
+"q": "下列哪一项**不是**四阶行列式展开式中的项？（　）",
+"o": [
+"$a_{11}a_{22}a_{33}a_{44}$",
+"$a_{12}a_{21}a_{34}a_{43}$",
+"$a_{11}a_{12}a_{33}a_{44}$",
+"$a_{14}a_{23}a_{32}a_{41}$"
+],
+"a": [
+2
+],
+"e": "一项必须“不同行、不同列”。选项 C 中 $a_{11}$ 与 $a_{12}$ 同行（第 $1$ 行），故不可能是展开式中的项。"
+},
+{
+"id": "2-26",
+"ch": 2,
+"sec": "2.4",
+"type": "single",
+"q": "关于对角线法则，正确的是（　）．",
+"o": [
+"对任意阶行列式都适用",
+"只适用于二、三阶",
+"只适用于三阶及以上",
+"只适用于对称矩阵"
+],
+"a": [
+1
+],
+"e": "对角线法则只对 $n\\le3$ 成立。四阶以上必须用性质化简、按行列展开或递推，否则会漏项。"
+},
+{
+"id": "2-27",
+"ch": 2,
+"sec": "2.5",
+"type": "single",
+"q": "交换行列式的两行，行列式的值（　）．",
+"o": [
+"不变",
+"变号",
+"变为原来的 $2$ 倍",
+"变为 $0$"
+],
+"a": [
+1
+],
+"e": "对调两行（列）使行列式**反号**；这是三条初等变换性质之一。"
+},
+{
+"id": "2-28",
+"ch": 2,
+"sec": "2.5",
+"type": "single",
+"q": "若 $A$ 为 $3$ 阶矩阵且 $|A|=2$，则 $|2A|$ 等于（　）．",
+"o": [
+"$4$",
+"$8$",
+"$16$",
+"$2$"
+],
+"a": [
+2
+],
+"e": "$|kA|=k^n|A|$，$n=3$ 时 $|2A|=2^3\\times2=16$。注意 $k$ 是“每一行都提一个 $k$”。"
+},
+{
+"id": "2-29",
+"ch": 2,
+"sec": "2.5",
+"type": "single",
+"q": "若 $A,B$ 均为 $n$ 阶矩阵，则 $|AB|$ 等于（　）．",
+"o": [
+"$|A|+|B|$",
+"$|A||B|$",
+"$|A|^n|B|^n$",
+"$|BA|^{-1}$"
+],
+"a": [
+1
+],
+"e": "乘积法则 $|AB|=|A||B|$，这是行列式“乘法同态”的性质；注意它**没有**加法版本。"
+},
+{
+"id": "2-30",
+"ch": 2,
+"sec": "2.5",
+"type": "single",
+"q": "若行列式的某两行成比例，则该行列式（　）．",
+"o": [
+"等于 $1$",
+"等于 $-1$",
+"等于 $0$",
+"无法确定"
+],
+"a": [
+2
+],
+"e": "两行成比例时，可用倍加变换把其中一行化为全零，而“某行全为零的行列式为 $0$”。"
+},
+{
+"id": "2-31",
+"ch": 2,
+"sec": "2.5",
+"type": "multi",
+"q": "下列等式**成立**的有（多选）",
+"o": [
+"$|A^T|=|A|$",
+"$|A^{-1}|=|A|^{-1}$",
+"$|A+B|=|A|+|B|$",
+"$|A^*|=|A|^{n-1}$"
+],
+"a": [
+0,
+1,
+3
+],
+"e": "转置不变、逆取倒数、伴随是 $|A|^{n-1}$ 都成立；行列式对加法**没有**分配律，$|A+B|$ 只能先算 $A+B$。"
+},
+{
+"id": "2-32",
+"ch": 2,
+"sec": "2.5",
+"type": "single",
+"q": "行列式按某一行展开时，元素 $a_{ij}$ 应乘（　）．",
+"o": [
+"余子式 $M_{ij}$",
+"代数余子式 $A_{ij}=(-1)^{i+j}M_{ij}$",
+"$(-1)^iM_{ij}$",
+"$(-1)^jM_{ij}$"
+],
+"a": [
+1
+],
+"e": "展开定理是 $\\sum_j a_{ij}A_{ij}=|A|$，乘的是**代数余子式**，多的那个 $(-1)^{i+j}$ 不能丢。"
+},
+{
+"id": "2-33",
+"ch": 2,
+"sec": "2.5",
+"type": "single",
+"q": "已知 $A=\\left[1\\ 2\\ 3;\\ 2\\ 1\\ 3;\\ 3\\ 1\\ 2\\right]$，则 $A_{11}+A_{12}+A_{13}$ 等于（　）．",
+"o": [
+"$3$",
+"$6$",
+"$0$",
+"$-1$"
+],
+"a": [
+0
+],
+"e": "代数余子式之和＝把第 $1$ 行换成全 $1$ 后的行列式：$\\left|1\\ 1\\ 1;\\ 2\\ 1\\ 3;\\ 3\\ 1\\ 2\\right|=3$。（而 $|A|=6$，两者不同，别混。）"
+},
+{
+"id": "2-34",
+"ch": 2,
+"sec": "2.5",
+"type": "single",
+"q": "$\\left|1\\ 1\\ 1\\ 1;\\ 1\\ 2\\ 3\\ 4;\\ 1\\ 4\\ 9\\ 16;\\ 1\\ 8\\ 27\\ 64\\right|$ 等于（　）．",
+"o": [
+"$6$",
+"$12$",
+"$24$",
+"$0$"
+],
+"a": [
+1
+],
+"e": "这是 $x=1,2,3,4$ 的四阶范德蒙德行列式，值为 $(2-1)(3-1)(4-1)(3-2)(4-2)(4-3)=12$。"
+},
+{
+"id": "2-35",
+"ch": 2,
+"sec": "2.5",
+"type": "single",
+"q": "三对角线行列式 $D_n$（主对角线为 $2$、两侧为 $1$）的值为（　）．",
+"o": [
+"$n$",
+"$n+1$",
+"$2^n$",
+"$2n$"
+],
+"a": [
+1
+],
+"e": "沿第 $1$ 行展开得 $D_n=2D_{n-1}-D_{n-2}$，$D_1=2,D_2=3$，解得 $D_n=n+1$。（$n=3$ 时 $D_3=4$，可验算。）"
+},
+{
+"id": "2-36",
+"ch": 2,
+"sec": "2.5",
+"type": "single",
+"q": "$\\left|a+x\\ b\\ c;\\ a\\ b+y\\ c;\\ a\\ b\\ c+z\\right|$ 按“拆项法”展开后等于（　）．",
+"o": [
+"$xyz$",
+"$xyz+ayz+bxz+cxy$",
+"$(a+x)(b+y)(c+z)$",
+"$abc+xyz$"
+],
+"a": [
+1
+],
+"e": "把第 $1$ 列拆成 $(a,b,c)^T+(x,0,0)^T$，得到两个行列式，分别按三角化计算得 $ayz$ 与 $x(bz+yc+yz)$，相加即 $xyz+ayz+bxz+cxy$。"
+},
+{
+"id": "2-37",
+"ch": 2,
+"sec": "2.6",
+"type": "single",
+"q": "$\\left|diag(A_1,A_2)\\right|$ 等于（　）．",
+"o": [
+"$|A_1|+|A_2|$",
+"$|A_1||A_2|$",
+"$|A_1|^2|A_2|^2$",
+"$0$"
+],
+"a": [
+1
+],
+"e": "分块对角矩阵的行列式等于各块行列式之积：$|diag(A_1,\\cdots,A_s)|=|A_1|\\cdots|A_s|$。"
+},
+{
+"id": "2-38",
+"ch": 2,
+"sec": "2.6",
+"type": "single",
+"q": "对分块三角 $\\left[A\\ O;\\ C\\ B\\right]$，其行列式为（　）．",
+"o": [
+"$|A|+|B|$",
+"$|A||B|$",
+"$-|A||B|$",
+"$|A|-|B|$"
+],
+"a": [
+1
+],
+"e": "“一半是零就相乘”，且**不带符号**。带符号的是副对角分块 $\\left|O\\ A;\\ B\\ O\\right|=(-1)^{mn}|A||B|$。"
+},
+{
+"id": "2-39",
+"ch": 2,
+"sec": "2.6",
+"type": "single",
+"q": "$\\left|O\\ A_m;\\ B_n\\ O\\right|$ 等于（　）．",
+"o": [
+"$|A||B|$",
+"$(-1)^{mn}|A||B|$",
+"$(-1)^{m+n}|A||B|$",
+"$-|A||B|$"
+],
+"a": [
+1
+],
+"e": "把两块换位需要每块跨 $m\\times n$ 次交换，符号为 $(-1)^{mn}$。$m,n$ 中有偶数时符号为 $+1$。"
+},
+{
+"id": "2-40",
+"ch": 2,
+"sec": "2.6",
+"type": "single",
+"q": "分块矩阵转置时，正确的做法是（　）．",
+"o": [
+"只把每块内部转置",
+"只把块的位置互换",
+"块内转置并且块的位置也要转置",
+"不需要转置"
+],
+"a": [
+2
+],
+"e": "分块转置＝“块内转置 ＋ 块位互换”，两者缺一不可。这与分块乘法“内标一致才能相乘”是配套的。"
+},
+{
+"id": "2-41",
+"ch": 2,
+"sec": "2.6",
+"type": "single",
+"q": "拉普拉斯定理的核心是（　）．",
+"o": [
+"按一行展开",
+"任取 $k$ 行，用 $k$ 阶子式与其代数余子式之积求和",
+"只能按前 $k$ 行展开",
+"只能用于三阶"
+],
+"a": [
+1
+],
+"e": "拉普拉斯定理是“按 $k$ 行一起展开”，$k=1$ 时退化为普通的按行展开；零块不整齐时也能用。"
+},
+{
+"id": "2-42",
+"ch": 2,
+"sec": "2.7",
+"type": "single",
+"q": "$n$ 阶矩阵 $A$ 可逆的充要条件是（　）．",
+"o": [
+"$|A|\\ne0$",
+"$A\\ne O$",
+"$rank\\,A\\le n$",
+"$A$ 是对称矩阵"
+],
+"a": [
+0
+],
+"e": "$A$ 可逆 $\\iff|A|\\ne0\\iff rank\\,A=n\\iff A$ 可经初等行变换化为 $E$。"
+},
+{
+"id": "2-43",
+"ch": 2,
+"sec": "2.7",
+"type": "single",
+"q": "设 $A$ 为 $n$ 阶矩阵，$A^*$ 为其伴随矩阵，则 $AA^*$ 等于（　）．",
+"o": [
+"$E$",
+"$|A|E$",
+"$|A|A$",
+"$A^{-1}$"
+],
+"a": [
+1
+],
+"e": "$AA^*=A^*A=|A|E$；只有当 $A$ 可逆时才有 $A^*=|A|A^{-1}$。"
+},
+{
+"id": "2-44",
+"ch": 2,
+"sec": "2.7",
+"type": "single",
+"q": "若 $A=\\left[1\\ 2;\\ 3\\ 4\\right]$，则 $A^{-1}$ 等于（　）．",
+"o": [
+"$\\left[-2\\ 1;\\ 3/2\\ -1/2\\right]$",
+"$\\left[4\\ -2;\\ -3\\ 1\\right]$",
+"$\\left[-2\\ 3/2;\\ 1\\ -1/2\\right]$",
+"$\\left[2\\ -1;\\ -3/2\\ 1/2\\right]$"
+],
+"a": [
+0
+],
+"e": "$|A|=-2$，$A^*=\\left[4\\ -2;\\ -3\\ 1\\right]$，故 $A^{-1}=\\dfrac{1}{-2}A^*=\\left[-2\\ 1;\\ 3/2\\ -1/2\\right]$。选项 B 是伴随矩阵，别忘除以 $|A|$。"
+},
+{
+"id": "2-45",
+"ch": 2,
+"sec": "2.7",
+"type": "single",
+"q": "设 $A,B$ 均可逆，则 $(AB)^{-1}$ 等于（　）．",
+"o": [
+"$A^{-1}B^{-1}$",
+"$B^{-1}A^{-1}$",
+"$(BA)^{-1}$ 不一定",
+"$A^{-1}+B^{-1}$"
+],
+"a": [
+1
+],
+"e": "**穿脱原理**：先穿的后脱，故 $(AB)^{-1}=B^{-1}A^{-1}$。"
+},
+{
+"id": "2-46",
+"ch": 2,
+"sec": "2.7",
+"type": "single",
+"q": "用初等变换法求 $A^{-1}$，正确的做法是（　）．",
+"o": [
+"对 $A$ 做列变换化成 $E$",
+"对 $(A\\mid E)$ 做初等行变换，左边化成 $E$ 时右边即为 $A^{-1}$",
+"对 $(E\\mid A)$ 做行变换",
+"直接对 $A$ 转置"
+],
+"a": [
+1
+],
+"e": "构造 $(A\\mid E)$，**只用行变换**把左半化成 $E$，右半自然变成 $A^{-1}$。若左半化不出 $E$，说明 $A$ 不可逆。"
+},
+{
+"id": "2-47",
+"ch": 2,
+"sec": "2.7",
+"type": "single",
+"q": "解矩阵方程 $XA=B$（$A$ 可逆），则 $X$ 等于（　）．",
+"o": [
+"$A^{-1}B$",
+"$BA^{-1}$",
+"$AB^{-1}$",
+"$A^{-1}B^{-1}$"
+],
+"a": [
+1
+],
+"e": "$X$ 在**右边**乘 $A$，故两边右乘 $A^{-1}$ 得 $X=BA^{-1}$。这与 $AX=B$ 的 $X=A^{-1}B$ 不同。"
+},
+{
+"id": "2-48",
+"ch": 2,
+"sec": "2.7",
+"type": "single",
+"q": "设 $A$ 为 $n$ 阶可逆矩阵，则 $|A^*|$ 等于（　）．",
+"o": [
+"$|A|$",
+"$|A|^{n-1}$",
+"$|A|^{-1}$",
+"$|A|^n$"
+],
+"a": [
+1
+],
+"e": "由 $A^*=|A|A^{-1}$ 取行列式：$|A^*|=|A|^n\\cdot|A|^{-1}=|A|^{n-1}$。"
+},
+{
+"id": "2-49",
+"ch": 2,
+"sec": "2.7",
+"type": "single",
+"q": "分块矩阵 $\\left[A\\ O;\\ C\\ B\\right]$（$A,B$ 可逆）的逆是（　）．",
+"o": [
+"$\\left[A^{-1}\\ O;\\ -B^{-1}CA^{-1}\\ B^{-1}\\right]$",
+"$\\left[A^{-1}\\ O;\\ B^{-1}CA^{-1}\\ B^{-1}\\right]$",
+"$\\left[A^{-1}\\ -A^{-1}CB^{-1};\\ O\\ B^{-1}\\right]$",
+"$\\left[O\\ B^{-1};\\ A^{-1}\\ O\\right]$"
+],
+"a": [
+0
+],
+"e": "分块下三角“左下带负号”：$\\left[A\\ O;\\ C\\ B\\right]^{-1}=\\left[A^{-1}\\ O;\\ -B^{-1}CA^{-1}\\ B^{-1}\\right]$。选项 C 是分块上三角的公式。"
+},
+{
+"id": "2-50",
+"ch": 2,
+"sec": "2.8",
+"type": "single",
+"q": "矩阵 $A$ 的秩等于（　）．",
+"o": [
+"非零元素的个数",
+"非零子式的最高阶数",
+"行数",
+"列数"
+],
+"a": [
+1
+],
+"e": "秩的定义就是“非零子式的最高阶数”，它也等于行阶梯形中非零行的个数、主元的个数。"
+},
+{
+"id": "2-51",
+"ch": 2,
+"sec": "2.8",
+"type": "single",
+"q": "对矩阵做初等变换后，下列量**会改变**的是（　）．",
+"o": [
+"秩",
+"行列式（对方阵做换行时）",
+"列向量组的线性相关性",
+"非零子式的最高阶数"
+],
+"a": [
+1
+],
+"e": "初等变换不改变秩、不改变向量组的相关性；但换行会改变行列式的**符号**（若做倍乘还会改变数值）。"
+},
+{
+"id": "2-52",
+"ch": 2,
+"sec": "2.8",
+"type": "single",
+"q": "设 $A$ 为 $3\\times5$ 矩阵，则 $rank\\,A$ 最大为（　）．",
+"o": [
+"$3$",
+"$5$",
+"$8$",
+"$15$"
+],
+"a": [
+0
+],
+"e": "$rank\\,A_{m\\times n}\\le\\min\\{m,n\\}=\\min\\{3,5\\}=3$。"
+},
+{
+"id": "2-53",
+"ch": 2,
+"sec": "2.8",
+"type": "single",
+"q": "对实矩阵 $A$，下列等式成立的是（　）．",
+"o": [
+"$rank(AA^T)=rank\\,A$",
+"$rank(A+A^T)=rank\\,A$",
+"$rank(A^TA^T)=rank\\,A$",
+"$rank(A^2)=2rank\\,A$"
+],
+"a": [
+0
+],
+"e": "实矩阵有 $rank(AA^T)=rank(A^TA)=rank\\,A$（用 $Ax=0\\iff A^TAx=0$ 可证）。其余三个都不成立。"
+},
+{
+"id": "2-54",
+"ch": 2,
+"sec": "2.8",
+"type": "single",
+"q": "若 $A$ 为 $n$ 阶矩阵且 $AB=O$，则（　）．",
+"o": [
+"$rank\\,A+rank\\,B\\ge n$",
+"$rank\\,A+rank\\,B\\le n$",
+"$rank\\,A=rank\\,B=0$",
+"$rank\\,A\\cdot rank\\,B=0$"
+],
+"a": [
+1
+],
+"e": "$B$ 的每一列都是 $Ax=0$ 的解，故 $B$ 的列向量组落在 $N(A)$ 中：$rank\\,B\\le n-rank\\,A$，即 $rank\\,A+rank\\,B\\le n$。"
+},
+{
+"id": "2-55",
+"ch": 2,
+"sec": "2.8",
+"type": "single",
+"q": "设 $A=\\left[\\lambda\\ 1\\ 1;\\ 1\\ \\lambda\\ 1;\\ 1\\ 1\\ \\lambda\\right]$，当 $\\lambda=1$ 时 $rank\\,A$ 等于（　）．",
+"o": [
+"$1$",
+"$2$",
+"$3$",
+"$0$"
+],
+"a": [
+0
+],
+"e": "$\\lambda=1$ 时三行都是 $(1,1,1)$，只有一个非零行，故秩为 $1$。（一般地 $|A|=(\\lambda-1)^2(\\lambda+2)$。）"
+},
+{
+"id": "2-56",
+"ch": 2,
+"sec": "2.9",
+"type": "single",
+"q": "$n$ 元方程组 $Ax=b$ 有无穷多解的充要条件是（　）．",
+"o": [
+"$rank\\,A<rank[A,b]$",
+"$rank\\,A=rank[A,b]=n$",
+"$rank\\,A=rank[A,b]<n$",
+"$|A|=0$"
+],
+"a": [
+2
+],
+"e": "三句口诀：秩不等无解；秩等且满秩唯一解；秩等但不满（$<n$）无穷多解，自由参数 $n-r$ 个。"
+},
+{
+"id": "2-57",
+"ch": 2,
+"sec": "2.9",
+"type": "single",
+"q": "方程组 $x_1+x_2+x_3=6$，$2x_1+x_2+3x_3=13$，$3x_1+2x_2+x_3=10$ 的解是（　）．",
+"o": [
+"$(1,2,3)^T$",
+"$(2,1,3)^T$",
+"$(1,3,2)^T$",
+"$(3,2,1)^T$"
+],
+"a": [
+0
+],
+"e": "代入验证：$1+2+3=6$，$2+2+9=13$，$3+4+3=10$ ✓。"
+},
+{
+"id": "2-58",
+"ch": 2,
+"sec": "2.9",
+"type": "single",
+"q": "若 $m\\times n$ 方程组 $Ax=b$ 有解且 $rank\\,A=r$，则其通解中含自由参数（　）个．",
+"o": [
+"$r$",
+"$n-r$",
+"$m-r$",
+"$n$"
+],
+"a": [
+1
+],
+"e": "自由参数个数＝未知量个数 － 秩＝$n-r$，也就是基础解系所含向量的个数。"
+},
+{
+"id": "2-59",
+"ch": 2,
+"sec": "2.9",
+"type": "single",
+"q": "克拉默法则适用的条件是（　）．",
+"o": [
+"任意线性方程组",
+"$n$ 个方程 $n$ 个未知量且系数行列式不为零",
+"$m\\ne n$ 的方程组",
+"系数矩阵的秩小于 $n$"
+],
+"a": [
+1
+],
+"e": "克拉默法则要求“方程个数＝未知量个数”且 $D=|A|\\ne0$，此时 $x_j=D_j/D$ 是唯一解。"
+},
+{
+"id": "2-60",
+"ch": 2,
+"sec": "2.9",
+"type": "single",
+"q": "关于 $LU$ 分解，正确的是（　）．",
+"o": [
+"任何方阵都有 $LU$ 分解",
+"各阶顺序主子式都不为零时，$LU$ 分解存在且唯一",
+"$L$ 是上三角、$U$ 是下三角",
+"$LU$ 分解就是求逆"
+],
+"a": [
+1
+],
+"e": "Doolittle 分解 $A=LU$ 中 $L$ 为单位下三角、$U$ 为上三角，存在性条件是各阶顺序主子式非零。"
+},
+{
+"id": "2-61",
+"ch": 2,
+"sec": "2.9",
+"type": "single",
+"q": "用雅可比迭代解 $10x_1-x_2-2x_3=7.2$ 等方程组，取初值零向量，则 $x_1^{(1)}$ 等于（　）．",
+"o": [
+"$0.72$",
+"$7.2$",
+"$0.83$",
+"$0.84$"
+],
+"a": [
+0
+],
+"e": "由第 $1$ 个方程解出 $x_1=(7.2+x_2+2x_3)/10$，初值为零，故 $x_1^{(1)}=0.72$。"
+},
+{
+"id": "2-62",
+"ch": 2,
+"sec": "2.9",
+"type": "single",
+"q": "系数矩阵按行严格对角占优时，雅可比迭代（　）．",
+"o": [
+"一定发散",
+"对任意初值都收敛",
+"只有特殊初值才收敛",
+"一定无解"
+],
+"a": [
+1
+],
+"e": "严格对角占优（$|a_{ii}|>\\sum_{j\\ne i}|a_{ij}|$）是迭代法收敛的充分条件，且对任意初值成立。"
+},
+{
+"id": "2-63",
+"ch": 2,
+"sec": "2.9",
+"type": "single",
+"q": "齐次方程组 $Ax=0$（$A$ 为 $m\\times n$）有非零解的充要条件是（　）．",
+"o": [
+"$rank\\,A<n$",
+"$rank\\,A=n$",
+"$m>n$",
+"$|A|=0$ 且 $m=n$"
+],
+"a": [
+0
+],
+"e": "齐次方程组必有零解，“有非零解”等价于解不唯一，即 $rank\\,A<n$（$n$ 为未知量个数）。"
+},
+{
+"id": "2-64",
+"ch": 2,
+"sec": "2.10",
+"type": "single",
+"q": "平面上的旋转变换 $\\left[\\cos\\theta\\ -\\sin\\theta;\\ \\sin\\theta\\ \\cos\\theta\\right]$ 的行列式等于（　）．",
+"o": [
+"$0$",
+"$1$",
+"$-1$",
+"$\\cos2\\theta$"
+],
+"a": [
+1
+],
+"e": "$|R|=\\cos^2\\theta+\\sin^2\\theta=1$，说明旋转保持面积不变（也不改变定向）。"
+},
+{
+"id": "2-65",
+"ch": 2,
+"sec": "2.10",
+"type": "single",
+"q": "关于 $x$ 轴的反射矩阵 $\\left[1\\ 0;\\ 0\\ -1\\right]$ 的行列式为（　）．",
+"o": [
+"$1$",
+"$-1$",
+"$0$",
+"$2$"
+],
+"a": [
+1
+],
+"e": "行列式为 $-1$：面积大小不变，但**定向改变**（图形被“翻了个面”）。这正是行列式符号的几何意义。"
+},
+{
+"id": "2-66",
+"ch": 2,
+"sec": "2.10",
+"type": "multi",
+"q": "关于行列式的几何意义，**正确**的有（多选）",
+"o": [
+"二阶行列式的绝对值＝平行四边形面积",
+"三阶行列式的绝对值＝平行六面体体积",
+"行列式的符号表示定向是否改变",
+"$|A|=0$ 表示变换把图形压扁（不可逆）"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "四条都对：行列式＝“伸缩因子”，绝对值管大小、符号管定向；为 $0$ 时图形被压成低维，信息丢失，矩阵不可逆。"
+},
+{
+"id": "3-01",
+"ch": 3,
+"sec": "3.1",
+"type": "single",
+"q": "设 $A=[\\alpha_1,\\cdots,\\alpha_m]$，则 $\\beta$ 可由 $\\alpha_1,\\cdots,\\alpha_m$ 线性表示的充要条件是（　）．",
+"o": [
+"$rank\\,A=rank[A,\\beta]$",
+"$rank\\,A=m$",
+"$rank[A,\\beta]=m$",
+"$|A|\\ne0$"
+],
+"a": [
+0
+],
+"e": "“能表示”$\\iff Ax=\\beta$ 有解 $\\iff rank\\,A=rank[A,\\beta]$（加一列不增加秩）。"
+},
+{
+"id": "3-02",
+"ch": 3,
+"sec": "3.1",
+"type": "single",
+"q": "$\\beta$ 可由 $\\alpha_1,\\cdots,\\alpha_m$ 表示且**表示法唯一**的充要条件是（　）．",
+"o": [
+"$rank\\,A=rank[A,\\beta]<m$",
+"$rank\\,A=rank[A,\\beta]=m$",
+"$m<n$",
+"$\\beta\\ne0$"
+],
+"a": [
+1
+],
+"e": "唯一 $\\iff$ 秩等于向量个数 $m$，即 $\\alpha_1,\\cdots,\\alpha_m$ 线性无关。此时多出来的“自由度”为零。"
+},
+{
+"id": "3-03",
+"ch": 3,
+"sec": "3.1",
+"type": "single",
+"q": "已知 $\\alpha_1=(1,0,1)^T,\\alpha_2=(2,1,1)^T,\\alpha_3=(0,1,-1)^T$，则 $\\beta=(3,1,2)^T$（　）．",
+"o": [
+"不能表示",
+"能表示且表示法唯一",
+"能表示但表示法不唯一",
+"$\\beta=0$"
+],
+"a": [
+2
+],
+"e": "$\\alpha_3=\\alpha_2-2\\alpha_1$，故 $rank\\,A=2<3$；而 $\\beta=\\alpha_1+\\alpha_2$ 落在列空间中，于是 $rank\\,A=rank[A,\\beta]=2<3$，能表示但不唯一。"
+},
+{
+"id": "3-04",
+"ch": 3,
+"sec": "3.1",
+"type": "single",
+"q": "两个向量组 $A=[\\alpha_1,\\cdots,\\alpha_r]$、$B=[\\beta_1,\\cdots,\\beta_s]$ 等价的充要条件是（　）．",
+"o": [
+"$rank\\,A=rank\\,B$",
+"$rank\\,A=rank\\,B=rank[A,B]$",
+"$r=s$",
+"$|A|=|B|$"
+],
+"a": [
+1
+],
+"e": "互相能表示要求两个秩相等**且**合起来的秩也相同；只要求 $rank\\,A=rank\\,B$ 是不够的。"
+},
+{
+"id": "3-05",
+"ch": 3,
+"sec": "3.1",
+"type": "multi",
+"q": "关于等价向量组，**正确**的有（多选）",
+"o": [
+"等价向量组的秩相等",
+"秩相等的向量组一定等价",
+"等价关系满足自反、对称、传递",
+"向量组与其极大无关组等价"
+],
+"a": [
+0,
+2,
+3
+],
+"e": "等价 $\\Rightarrow$ 秩相等（单向）；反过来秩相等不一定等价（见 3-04）。等价是一种等价关系，且任何向量组都与自己的极大无关组等价。"
+},
+{
+"id": "3-06",
+"ch": 3,
+"sec": "3.1",
+"type": "single",
+"q": "矩阵方程 $AX=B$ 有解的充要条件是（　）．",
+"o": [
+"$rank\\,A=rank[A,B]$",
+"$|A|\\ne0$",
+"$A$ 可逆",
+"$B$ 的列数等于 $A$ 的行数"
+],
+"a": [
+0
+],
+"e": "把 $B$ 按列拆成若干个 $b$，$AX=B$ 有解 $\\iff$ 每一列 $AX=b_i$ 都有解 $\\iff rank\\,A=rank[A,B]$。"
+},
+{
+"id": "3-07",
+"ch": 3,
+"sec": "3.1",
+"type": "single",
+"q": "设 $A=\\left[1\\ 2;\\ 2\\ 4\\right]$，$B=\\left[1\\ 0;\\ 2\\ 1\\right]$，则 $AX=B$（　）．",
+"o": [
+"有唯一解",
+"有无穷多解",
+"无解",
+"无法判断"
+],
+"a": [
+2
+],
+"e": "$rank\\,A=1$，而 $[A,B]=\\left[1\\ 2\\ 1\\ 0;\\ 2\\ 4\\ 2\\ 1\\right]$ 的秩为 $2$（第 $4$ 列不在列空间里），$rank\\,A\\ne rank[A,B]$，故无解。"
+},
+{
+"id": "3-08",
+"ch": 3,
+"sec": "3.2",
+"type": "single",
+"q": "向量组 $\\alpha_1,\\cdots,\\alpha_m$ 线性相关的充要条件是（　）．",
+"o": [
+"$Ax=0$ 只有零解",
+"$Ax=0$ 有非零解",
+"$rank\\,A=m$",
+"存在全为零的数使组合为零"
+],
+"a": [
+1
+],
+"e": "相关的定义是“存在**不全为零**的数使组合为零”，等价于 $Ax=0$ 有非零解，等价于 $rank\\,A<m$。选项 D 把“不全为零”写成“全为零”，是错的。"
+},
+{
+"id": "3-09",
+"ch": 3,
+"sec": "3.2",
+"type": "single",
+"q": "若向量组 $\\alpha_1,\\cdots,\\alpha_m$ 线性无关，则（　）．",
+"o": [
+"$m>n$ 也可能成立",
+"$m\\le n$，且 $rank\\,A=m$",
+"其中必有一个向量是零向量",
+"$|A|=0$"
+],
+"a": [
+1
+],
+"e": "$n$ 维空间中无关向量最多 $n$ 个，故 $m\\le n$，且 $rank\\,A=m$。含零向量的组必相关，所以 C 错。"
+},
+{
+"id": "3-10",
+"ch": 3,
+"sec": "3.2",
+"type": "single",
+"q": "下列向量组一定线性相关的是（　）．",
+"o": [
+"$(1,0,0),(0,1,0),(0,0,1)$",
+"$(1,2),(2,4)$",
+"$(1,1),(1,-1)$",
+"$(1,2,3)$"
+],
+"a": [
+1
+],
+"e": "$(2,4)=2(1,2)$，成比例，必相关。三维标准基无关；$(1,1),(1,-1)$ 不成比例、无关；单个非零向量无关。"
+},
+{
+"id": "3-11",
+"ch": 3,
+"sec": "3.2",
+"type": "single",
+"q": "$\\alpha_1=(1,1,1)^T,\\alpha_2=(1,2,3)^T,\\alpha_3=(3,5,7)^T$ 之间的关系是（　）．",
+"o": [
+"线性无关",
+"线性相关，且 $\\alpha_3=\\alpha_1+2\\alpha_2$",
+"线性相关，且 $\\alpha_3=2\\alpha_1+\\alpha_2$",
+"线性相关，且 $\\alpha_1=\\alpha_2+\\alpha_3$"
+],
+"a": [
+1
+],
+"e": "行列式为 $0$，相关；解 $Ax=0$ 得 $-\\alpha_1-2\\alpha_2+\\alpha_3=0$，即 $\\alpha_3=\\alpha_1+2\\alpha_2$（验证：$(1,1,1)+2(1,2,3)=(3,5,7)$ ✓）。"
+},
+{
+"id": "3-12",
+"ch": 3,
+"sec": "3.2",
+"type": "multi",
+"q": "关于线性相关性，**正确**的有（多选）",
+"o": [
+"含零向量的向量组必线性相关",
+"部分组相关，则整体也相关",
+"整体无关，则任一部分组都无关",
+"向量组无关，则任意部分组可能相关"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "三句话：含零向量必相关；部分相关 $\\Rightarrow$ 整体相关；整体无关 $\\Rightarrow$ 部分无关（逆否）。D 与 C 矛盾，是错的。"
+},
+{
+"id": "3-13",
+"ch": 3,
+"sec": "3.2",
+"type": "single",
+"q": "若向量组 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性相关，则（　）．",
+"o": [
+"其中至少有一个向量可由其余向量线性表示",
+"其中每个向量都可由其余两个表示",
+"$\\alpha_3$ 一定可由 $\\alpha_1,\\alpha_2$ 表示",
+"三个向量中必有零向量"
+],
+"a": [
+0
+],
+"e": "相关（且 $m\\ge2$）$\\iff$ 至少有一个可由其余表示，但**不指定是哪一个**；例如 $(1,0),(2,0),(0,1)$ 中只有前两个能互相表示。"
+},
+{
+"id": "3-14",
+"ch": 3,
+"sec": "3.2",
+"type": "single",
+"q": "设 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，则下列向量组**仍线性无关**的是（　）．",
+"o": [
+"$\\alpha_1-\\alpha_2,\\ \\alpha_2-\\alpha_3,\\ \\alpha_3-\\alpha_1$",
+"$\\alpha_1+\\alpha_2,\\ \\alpha_2+\\alpha_3,\\ \\alpha_3+\\alpha_1$",
+"$\\alpha_1,\\ \\alpha_2,\\ \\alpha_1+\\alpha_2$",
+"$\\alpha_1-\\alpha_2,\\ \\alpha_2-\\alpha_3,\\ \\alpha_1-\\alpha_3$"
+],
+"a": [
+1
+],
+"e": "“加和”型的系数矩阵 $\\left[1\\ 0\\ 1;\\ 1\\ 1\\ 0;\\ 0\\ 1\\ 1\\right]$ 行列式为 $2\\ne0$，无关；A、D 中三式之和为 $0$，C 中 $\\alpha_1+\\alpha_2$ 本身就是前两个的组合，都相关。"
+},
+{
+"id": "3-15",
+"ch": 3,
+"sec": "3.2",
+"type": "single",
+"q": "$n$ 维向量空间中，$m>n$ 个向量组成的向量组（　）．",
+"o": [
+"一定线性相关",
+"一定线性无关",
+"可能无关",
+"无法判断"
+],
+"a": [
+0
+],
+"e": "维数 $n$ 是“最多能放几个无关向量”，超过 $n$ 必相关。"
+},
+{
+"id": "3-16",
+"ch": 3,
+"sec": "3.3",
+"type": "single",
+"q": "关于极大线性无关组，正确的是（　）．",
+"o": [
+"唯一确定",
+"不唯一，但所含向量个数唯一",
+"所含向量个数可以不同",
+"一定含零向量"
+],
+"a": [
+1
+],
+"e": "极大无关组是“骨架”，骨架可以换（例如用别的无关组替代），但根数（秩）由向量组本身决定，唯一。"
+},
+{
+"id": "3-17",
+"ch": 3,
+"sec": "3.3",
+"type": "single",
+"q": "用行最简形求极大无关组，应取（　）．",
+"o": [
+"非零行对应的向量",
+"主元所在列对应的原向量",
+"最后一行对应的向量",
+"任意 $r$ 个向量"
+],
+"a": [
+1
+],
+"e": "行变换不改变列向量组的线性关系，故**主元列**对应的原向量构成一个极大无关组；非主元列的数还能读出表示系数。"
+},
+{
+"id": "3-18",
+"ch": 3,
+"sec": "3.3",
+"type": "single",
+"q": "矩阵的秩与它的行、列向量组的秩的关系是（　）．",
+"o": [
+"三者不一定相等",
+"矩阵的秩＝列秩＝行秩",
+"矩阵的秩＝列秩＋行秩",
+"只与行数有关"
+],
+"a": [
+1
+],
+"e": "这是线性代数的核心结论之一：$rank\\,A=$ 列向量组的秩 $=$ 行向量组的秩，三者恒等。"
+},
+{
+"id": "3-19",
+"ch": 3,
+"sec": "3.3",
+"type": "single",
+"q": "向量组 $\\alpha_1=(1,1,1),\\alpha_2=(0,1,1),\\alpha_3=(1,3,3),\\alpha_4=(1,2,3)$ 的秩是（　）．",
+"o": [
+"$2$",
+"$3$",
+"$4$",
+"$1$"
+],
+"a": [
+1
+],
+"e": "按列拼成 $3\\times4$ 矩阵，化行阶梯形得 $3$ 个非零行，故秩为 $3$；其中 $\\alpha_3=\\alpha_1+2\\alpha_2$，极大无关组可取 $\\{\\alpha_1,\\alpha_2,\\alpha_4\\}$。"
+},
+{
+"id": "3-20",
+"ch": 3,
+"sec": "3.3",
+"type": "multi",
+"q": "关于向量组的秩，**正确**的有（多选）",
+"o": [
+"等价向量组的秩相等",
+"向量组的秩不超过其所含向量个数",
+"向量组的秩不超过向量的维数",
+"秩相等的向量组一定等价"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "秩 $\\le\\min\\{m,n\\}$（个数与维数）；等价则秩相等，但秩相等不一定等价。"
+},
+{
+"id": "3-21",
+"ch": 3,
+"sec": "3.4",
+"type": "single",
+"q": "设 $A$ 为 $m\\times n$ 矩阵，$rank\\,A=r$，则齐次方程组解空间 $N(A)$ 的维数为（　）．",
+"o": [
+"$r$",
+"$n-r$",
+"$m-r$",
+"$n$"
+],
+"a": [
+1
+],
+"e": "$dim\\,N(A)=n-r$，也就是基础解系所含向量（自由变量）的个数。"
+},
+{
+"id": "3-22",
+"ch": 3,
+"sec": "3.4",
+"type": "single",
+"q": "齐次方程组 $x_1+x_2+x_3+x_4=0$，$x_1+2x_2+3x_3+4x_4=0$ 的一个基础解系含（　）个向量．",
+"o": [
+"$1$",
+"$2$",
+"$3$",
+"$4$"
+],
+"a": [
+1
+],
+"e": "$rank\\,A=2$（两行不成比例），$n=4$，故 $n-r=2$ 个。可取 $\\xi_1=(1,-2,1,0)^T,\\ \\xi_2=(2,-3,0,1)^T$。"
+},
+{
+"id": "3-23",
+"ch": 3,
+"sec": "3.4",
+"type": "single",
+"q": "非齐次方程组 $Ax=b$ 的通解结构是（　）．",
+"o": [
+"$x=\\eta$（一个特解）",
+"$x=x_c$（齐次通解）",
+"$x=\\eta+x_c$（特解＋齐次通解）",
+"$x=k\\xi$"
+],
+"a": [
+2
+],
+"e": "非齐次解集＝“齐次解空间”整体平移一个特解：$x=\\eta+x_c$。"
+},
+{
+"id": "3-24",
+"ch": 3,
+"sec": "3.4",
+"type": "single",
+"q": "若 $\\eta_1,\\eta_2$ 都是 $Ax=b$ 的解，则 $\\eta_1-\\eta_2$ 是（　）．",
+"o": [
+"$Ax=b$ 的解",
+"$Ax=0$ 的解",
+"不是任何方程组的解",
+"与 $b$ 有关，无法判断"
+],
+"a": [
+1
+],
+"e": "$A(\\eta_1-\\eta_2)=b-b=0$，故差是齐次方程组的解。这是“解的结构”的出发点。"
+},
+{
+"id": "3-25",
+"ch": 3,
+"sec": "3.4",
+"type": "single",
+"q": "若 $\\eta_1,\\eta_2$ 均为 $Ax=b$（$b\\ne0$）的解，则 $k_1\\eta_1+k_2\\eta_2$ 仍是 $Ax=b$ 的解的充要条件是（　）．",
+"o": [
+"$k_1=k_2=1$",
+"$k_1+k_2=1$",
+"$k_1k_2=1$",
+"$k_1=k_2$"
+],
+"a": [
+1
+],
+"e": "$A(k_1\\eta_1+k_2\\eta_2)=(k_1+k_2)b$，要等于 $b$ 必须 $k_1+k_2=1$。几何上：解集是不过原点的平面，权重和必须保持为 $1$。"
+},
+{
+"id": "3-26",
+"ch": 3,
+"sec": "3.4",
+"type": "single",
+"q": "方程组 $x_1+x_2+x_3+x_4=1$，$x_1+2x_2+3x_3+4x_4=2$ 的通解中，一个特解可取（　）．",
+"o": [
+"$(0,1,0,0)^T$",
+"$(1,0,0,0)^T$",
+"$(0,0,1,0)^T$",
+"$(1,1,0,0)^T$"
+],
+"a": [
+0
+],
+"e": "取自由变量 $x_3=x_4=0$，由行最简形得 $x_1=0$，$x_2=1$，即 $\\eta=(0,1,0,0)^T$。"
+},
+{
+"id": "3-27",
+"ch": 3,
+"sec": "3.4",
+"type": "multi",
+"q": "关于齐次方程组的解集，**正确**的有（多选）",
+"o": [
+"解集是一个向量子空间",
+"解集对加法与数乘封闭",
+"零向量一定在解集中",
+"解集的维数等于 $rank\\,A$"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "齐次解集 $N(A)$ 是子空间（含零、对加法数乘封闭）；其维数是 $n-r$，不是 $r$。"
+},
+{
+"id": "3-28",
+"ch": 3,
+"sec": "3.4",
+"type": "single",
+"q": "若 $n$ 元齐次方程组 $Ax=0$ 只有零解，则（　）．",
+"o": [
+"$rank\\,A=n$",
+"$rank\\,A<n$",
+"$A$ 一定是方阵",
+"$m<n$"
+],
+"a": [
+0
+],
+"e": "只有零解 $\\iff$ 解空间维数 $n-r=0\\iff rank\\,A=n$。此时必须 $m\\ge n$。"
+},
+{
+"id": "3-29",
+"ch": 3,
+"sec": "3.5",
+"type": "single",
+"q": "关于向量空间的基，正确的是（　）．",
+"o": [
+"基是任意一组向量",
+"基是线性无关且能表示空间中每个向量的一组向量",
+"基所含向量可以线性相关",
+"基一定包含零向量"
+],
+"a": [
+1
+],
+"e": "基＝“无关 ＋ 能撑满”：既线性无关，又能线性表示空间中所有向量；基所含向量个数就是维数。"
+},
+{
+"id": "3-30",
+"ch": 3,
+"sec": "3.5",
+"type": "single",
+"q": "向量在一组基下的坐标（　）．",
+"o": [
+"不唯一",
+"唯一",
+"与基无关",
+"一定全为正数"
+],
+"a": [
+1
+],
+"e": "基向量线性无关 $\\Rightarrow$ 表示法唯一 $\\Rightarrow$ 坐标唯一。这正是“坐标系”能成立的原因。"
+},
+{
+"id": "3-31",
+"ch": 3,
+"sec": "3.5",
+"type": "single",
+"q": "设基 $\\alpha$ 到基 $\\beta$ 的过渡矩阵为 $C$，向量在两组基下的坐标为 $x$（$\\alpha$ 下）与 $y$（$\\beta$ 下），则（　）．",
+"o": [
+"$x=Cy$",
+"$y=Cx$",
+"$x=C^{-1}y$",
+"$x=y$"
+],
+"a": [
+0
+],
+"e": "$[\\beta]=[\\alpha]C$，同一向量 $u=[\\alpha]x=[\\beta]y=[\\alpha]Cy$，比较得 $x=Cy$（旧坐标＝$C$×新坐标）。"
+},
+{
+"id": "3-32",
+"ch": 3,
+"sec": "3.5",
+"type": "single",
+"q": "过渡矩阵 $C$ 一定是（　）．",
+"o": [
+"对称矩阵",
+"正交矩阵",
+"可逆矩阵",
+"对角矩阵"
+],
+"a": [
+2
+],
+"e": "两组基能互相表示，故 $C$ 可逆（但不一定正交——只有两组都是标准正交基时才是正交矩阵）。"
+},
+{
+"id": "3-33",
+"ch": 3,
+"sec": "3.5",
+"type": "single",
+"q": "对 $\\alpha_1=(1,1,0)^T,\\alpha_2=(1,0,1)^T$ 作施密特正交化，得到的 $\\beta_2$ 是（　）．",
+"o": [
+"$(1/2,-1/2,1)^T$",
+"$(1,-1,1)^T$",
+"$(0,-1,1)^T$",
+"$(2,-1,2)^T$"
+],
+"a": [
+0
+],
+"e": "$\\beta_2=\\alpha_2-\\dfrac{\\langle\\alpha_2,\\beta_1\\rangle}{\\langle\\beta_1,\\beta_1\\rangle}\\beta_1=(1,0,1)^T-\\dfrac12(1,1,0)^T=(1/2,-1/2,1)^T$。"
+},
+{
+"id": "3-34",
+"ch": 3,
+"sec": "3.5",
+"type": "single",
+"q": "$n$ 阶实矩阵 $Q$ 为正交矩阵的充要条件是（　）．",
+"o": [
+"$Q^TQ=E$",
+"$|Q|=1$",
+"$Q$ 对称",
+"$Q$ 可逆"
+],
+"a": [
+0
+],
+"e": "$Q^TQ=E$（等价于 $Q^{-1}=Q^T$、列向量组是标准正交组）；$|Q|$ 只能推出为 $\\pm1$，不是充要条件。"
+},
+{
+"id": "3-35",
+"ch": 3,
+"sec": "3.5",
+"type": "multi",
+"q": "关于正交矩阵，**正确**的有（多选）",
+"o": [
+"$|Q|=\\pm1$",
+"$Q^T,Q^{-1}$ 仍是正交矩阵",
+"两个正交矩阵的乘积仍是正交矩阵",
+"$Q$ 的列向量组是标准正交组"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "四条都是正交矩阵的基本性质；几何上它对应“只旋转/翻面、不拉伸”的变换。"
+},
+{
+"id": "X-01",
+"ch": 1,
+"sec": "1.1.2",
+"type": "multi",
+"q": "设 $\\alpha,\\beta$ 为 $n$ 维向量，下列结论**正确**的有（多选）",
+"o": [
+"$\\langle\\alpha,\\beta\\rangle=\\langle\\beta,\\alpha\\rangle$",
+"$\\langle\\alpha,\\alpha\\rangle=\\|\\alpha\\|^2$",
+"$\\alpha\\perp\\beta\\iff\\langle\\alpha,\\beta\\rangle=0$",
+"$\\|\\alpha\\|=0\\iff\\alpha=0$"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "四条都是内积与长度的基本性质。其中 $\\|\\alpha\\|=0$ 只能推出 $\\alpha=0$（长度为零的向量只能是零向量）。"
+},
+{
+"id": "X-02",
+"ch": 1,
+"sec": "1.1.3",
+"type": "multi",
+"q": "关于平面直线的法向量 $(A,B)$ 与方向向量，**正确**的有（多选）",
+"o": [
+"直线 $Ax+By+C=0$ 的法向量是 $(A,B)$",
+"直线的方向向量与法向量垂直",
+"与直线垂直的直线，其方向向量可取 $(A,B)$",
+"与直线平行的直线，其法向量与 $(A,B)$ 平行"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "这四条是同一件事的四种说法：法向量垂直于直线，方向向量平行于直线，两者互相垂直、可以互换使用。"
+},
+{
+"id": "X-03",
+"ch": 1,
+"sec": "1.2.4",
+"type": "multi",
+"q": "关于线性方程组的矩阵表示 $Ax=b$，**正确**的有（多选）",
+"o": [
+"$A$ 是系数矩阵，$b$ 是常数列",
+"$A$ 的行数等于方程个数",
+"$A$ 的列数等于未知量个数",
+"$Ax=b$ 的解与 $[A\\mid b]$ 的行变换无关"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "四条都对：$A$ 为 $m\\times n$（$m$ 个方程、$n$ 个未知量），而初等行变换保持解集不变（同解）。"
+},
+{
+"id": "X-04",
+"ch": 2,
+"sec": "2.2",
+"type": "multi",
+"q": "关于矩阵的转置与乘法，**正确**的有（多选）",
+"o": [
+"$(AB)^T=B^TA^T$",
+"$(A+B)^T=A^T+B^T$",
+"$(kA)^T=kA^T$",
+"$A^TA=AA^T$ 恒成立"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "转置对加法、数乘“穿得过去”，对乘法要反序；但 $A^TA$ 与 $AA^T$ 一般不同（前者 $n$ 阶、后者 $m$ 阶即可看出）。"
+},
+{
+"id": "X-05",
+"ch": 2,
+"sec": "2.2",
+"type": "multi",
+"q": "下列结论中**成立**的有（多选）",
+"o": [
+"$(A+B)^2=A^2+2AB+B^2$ 一定成立",
+"若 $AB=BA$，则 $(A+B)^2=A^2+2AB+B^2$",
+"$A^2-B^2=(A-B)(A+B)$ 一定成立",
+"若 $A,B$ 可交换，则二项式定理成立"
+],
+"a": [
+1,
+3
+],
+"e": "二项式展开要求 $A,B$ 可交换。$AB\\ne BA$ 时 $(A+B)^2=A^2+AB+BA+B^2$，中间两项不能合并。"
+},
+{
+"id": "X-06",
+"ch": 2,
+"sec": "2.3",
+"type": "multi",
+"q": "关于初等矩阵，**正确**的有（多选）",
+"o": [
+"初等矩阵都可逆",
+"初等矩阵的逆仍是同类型的初等矩阵",
+"$PA$ 是对 $A$ 做与 $P$ 相同的行变换",
+"$AQ$ 是对 $A$ 做与 $Q$ 相同的行变换"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "右乘做的是**列**变换，故 D 错。初等矩阵的逆：$E_{ij}^{-1}=E_{ij}$、$E_i(k)^{-1}=E_i(1/k)$、$E_{ij}(k)^{-1}=E_{ij}(-k)$，都还是初等矩阵。"
+},
+{
+"id": "X-07",
+"ch": 2,
+"sec": "2.5",
+"type": "multi",
+"q": "关于行列式，**正确**的有（多选）",
+"o": [
+"某行乘 $k$，行列式乘 $k$",
+"某行的 $k$ 倍加到另一行，行列式不变",
+"两行交换，行列式变号",
+"某行全为零，行列式为 $0$"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "这就是三条初等变换性质加上“零行判零”，是全部计算的根。"
+},
+{
+"id": "X-08",
+"ch": 2,
+"sec": "2.5",
+"type": "multi",
+"q": "下列行列式中，值**一定为 $0$** 的有（多选）",
+"o": [
+"两行成比例",
+"某行全是 $0$",
+"某一行是另外两行之和",
+"主对角线全为 $1$"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "前三种说明行向量线性相关，行列式为 $0$；主对角线全为 $1$ 的行列式（如上三角）值可以是 $1$ 或别的数。"
+},
+{
+"id": "X-09",
+"ch": 2,
+"sec": "2.7",
+"type": "multi",
+"q": "设 $A,B$ 为 $n$ 阶可逆矩阵，**正确**的有（多选）",
+"o": [
+"$|A^{-1}|=|A|^{-1}$",
+"$(AB)^{-1}=B^{-1}A^{-1}$",
+"$(A^T)^{-1}=(A^{-1})^T$",
+"$(A+B)^{-1}=A^{-1}+B^{-1}$"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "前三式都成立（逆的穿脱反序、转置与逆可交换）；但逆对加法**没有**分配律，D 错。"
+},
+{
+"id": "X-10",
+"ch": 2,
+"sec": "2.8",
+"type": "multi",
+"q": "关于矩阵的秩，**正确**的有（多选）",
+"o": [
+"初等变换不改变秩",
+"$rank\\,A\\le\\min\\{m,n\\}$",
+"$rank(AB)\\le\\min\\{rank\\,A,rank\\,B\\}$",
+"$rank(A+B)=rank\\,A+rank\\,B$"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "前三式成立；和的秩满足三角不等式 $rank(A+B)\\le rank\\,A+rank\\,B$，一般不等号严格。"
+},
+{
+"id": "X-11",
+"ch": 3,
+"sec": "3.2",
+"type": "multi",
+"q": "设向量组 $\\alpha_1,\\cdots,\\alpha_m$（$m\\ge2$）线性相关，则**正确**的有（多选）",
+"o": [
+"至少有一个向量可由其余向量线性表示",
+"$rank[\\alpha_1,\\cdots,\\alpha_m]<m$",
+"存在不全为零的数使线性组合为零",
+"其中必有零向量"
+],
+"a": [
+0,
+1,
+2
+],
+"e": "前三式是相关的三种等价表述；但“相关”**不要求**出现零向量，例如 $(1,0),(2,0)$ 相关却都不为零。"
+},
+{
+"id": "X-12",
+"ch": 3,
+"sec": "3.4",
+"type": "multi",
+"q": "设 $A$ 为 $m\\times n$ 矩阵，$rank\\,A=r$，关于 $Ax=b$，**正确**的有（多选）",
+"o": [
+"有解 $\\iff rank\\,A=rank[A,b]$",
+"有解时通解含 $n-r$ 个自由参数",
+"有唯一解 $\\iff r=n$ 且 $rank[A,b]=n$",
+"齐次情形下解空间维数为 $n-r$"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "四条都是“解的判定与结构”的核心结论，也是本章考试的必考内容。"
+},
+{
+"id": "X-13",
+"ch": 3,
+"sec": "3.5",
+"type": "multi",
+"q": "关于向量空间的基与坐标，**正确**的有（多选）",
+"o": [
+"基向量组一定线性无关",
+"每个向量的坐标是唯一的",
+"过渡矩阵一定可逆",
+"基所含向量的个数等于空间的维数"
+],
+"a": [
+0,
+1,
+2,
+3
+],
+"e": "基＝“无关且能张满”，个数即维数；表示唯一保证坐标唯一；两组基互相表示，故过渡矩阵可逆。"
+}
+];
+
+/* ---------------- math formatting ---------------- */
+const SYM = {
+  alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ε',zeta:'ζ',eta:'η',
+  theta:'θ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',
+  chi:'χ',psi:'ψ',omega:'ω',Gamma:'Γ',Delta:'Δ',Theta:'Θ',Lambda:'Λ',Xi:'Ξ',Pi:'Π',
+  Sigma:'Σ',Phi:'Φ',Psi:'Ψ',Omega:'Ω',
+  times:'×',div:'÷',pm:'±',cdot:'·',cdots:'⋯',ldots:'…',dots:'…',vdots:'⋮',ddots:'⋱',
+  le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',approx:'≈',equiv:'≡',
+  in:'∈',notin:'∉',subset:'⊂',subseteq:'⊆',cup:'∪',cap:'∩',emptyset:'∅',varnothing:'∅',
+  to:'→',rightarrow:'→',Rightarrow:'⇒',Leftarrow:'⇐',Leftrightarrow:'⇔',iff:'⇔',
+  sum:'∑',prod:'∏',infty:'∞',perp:'⊥',angle:'∠',circ:'∘',langle:'⟨',rangle:'⟩',
+  lvert:'|',rvert:'|',mid:'|',vert:'|',therefore:'∴',because:'∵',
+  R:'ℝ',C:'ℂ',N:'ℕ',Z:'ℤ',Q:'ℚ'
+};
+const FUNCS = ['rank','diag','tr','det','dim','max','min','arg','sgn','lim','exp','ln','lg'];
+
+function readGroup(s, i){           // s[i] === '{'
+  let d=0, start=i+1;
+  for(; i<s.length; i++){
+    if(s[i]==='{') d++;
+    else if(s[i]==='}'){ d--; if(d===0) return [s.slice(start,i), i+1]; }
+  }
+  return [s.slice(start), s.length];
+}
+
+function mathHTML(src){
+  let out='', i=0, n=src.length;
+  const emit=(t,style)=>out+= style==='i' ? '<i>'+t+'</i>' : t;
+  while(i<n){
+    const c=src[i];
+    if(c==='\\'){
+      let j=i+1;
+      if(j<n && /[A-Za-z]/.test(src[j])){
+        while(j<n && /[A-Za-z]/.test(src[j])) j++;
+        const name=src.slice(i+1,j); i=j;
+        if(name==='frac'||name==='dfrac'||name==='tfrac'){
+          let a='',b='';
+          if(src[i]==='{'){ [a,i]=readGroup(src,i); } else { a=src[i]||''; i++; }
+          if(src[i]==='{'){ [b,i]=readGroup(src,i); } else { b=src[i]||''; i++; }
+          const needA=/[+\-]|\s/.test(a), needB=/[+\-]|\s/.test(b);
+          out+= (needA?'(':'')+mathHTML(a)+(needA?')':'')+'/'+(needB?'(':'')+mathHTML(b)+(needB?')':'');
+          continue;
+        }
+        if(name==='sqrt'){
+          let g='';
+          if(src[i]==='{'){ [g,i]=readGroup(src,i); } else { g=src[i]||''; i++; }
+          out+= '√' + (/[\/+\-]/.test(g) ? '('+mathHTML(g)+')' : mathHTML(g));
+          continue;
+        }
+        if(name==='mathbb' && src[i]==='{'){ const [g,k]=readGroup(src,i); i=k;
+          out+= g.split('').map(ch=>SYM[ch]||ch).join(''); continue; }
+        if((name==='mathrm'||name==='text'||name==='mathbf'||name==='operatorname') && src[i]==='{'){
+          const [g,k]=readGroup(src,i); i=k; out+= name==='mathbf'?'<b>'+g+'</b>':g; continue; }
+        if(name==='left'||name==='right'){
+          if(i<n && '([{'.includes(src[i])){ out+= src[i]==='{'?'{':src[i]; i++; }
+          continue;
+        }
+        if(SYM[name]!==undefined){ out+= SYM[name]; continue; }
+        out+= name; continue;
+      }
+      if(j<n){ out+= src[j]==='|'?'‖':src[j]; i=j+1; continue; }
+      i++; continue;
+    }
+    if(c==='^'||c==='_'){
+      const tag = c==='^'?'sup':'sub'; i++;
+      let inner='';
+      if(src[i]==='{'){ const [g,k]=readGroup(src,i); inner=mathHTML(g); i=k; }
+      else if(src[i]==='\\'){ let j=i+1; while(j<n && /[A-Za-z]/.test(src[j])) j++;
+        inner=mathHTML(src.slice(i,j)); i=j; }
+      else { inner=mathHTML(src[i]||''); i++; }
+      out+= '<'+tag+'>'+inner+'</'+tag+'>'; continue;
+    }
+    if(c==='{'){ const [g,k]=readGroup(src,i); out+=mathHTML(g); i=k; continue; }
+    if(c==='}'){ i++; continue; }
+    if(/[A-Za-z]/.test(c)){
+      let j=i; while(j<n && /[A-Za-z]/.test(src[j])) j++;
+      const w=src.slice(i,j);
+      if(FUNCS.includes(w)){ out+=w; i=j; continue; }
+      if(w.length===1){ out+= w===w.toUpperCase() ? '<i><b>'+w+'</b></i>' : '<i>'+w+'</i>'; i=j; continue; }
+      out+= '<i>'+w+'</i>'; i=j; continue;
+    }
+    out+= c; i++;
+  }
+  return out;
+}
+
+function fmtMatrix(inner){
+  const rows = inner.split(';').map(r=>r.split(',').map(x=>x.trim()));
+  let html='<span class="mx"><table>';
+  rows.forEach(r=>{
+    html+='<tr>'+r.map(c=>'<td>'+fmt(c)+'</td>').join('')+'</tr>';
+  });
+  return html+'</table></span>';
+}
+
+function fmt(text){
+  let s = String(text);
+  s = s.replace(/\{\{(.+?)\}\}/g, (_,g)=>fmtMatrix(g));
+  s = s.replace(/\$([^$]+)\$/g, (_,g)=>mathHTML(g));
+  s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  return s;
+}
+
+/* ---------------- state ---------------- */
+const LS='la_quiz_v1';
+let state = { answers:{}, wrong:{}, ch:0, type:'all', idx:0, order:null };
+try{ const raw=localStorage.getItem(LS); if(raw) Object.assign(state, JSON.parse(raw)); }catch(e){}
+state.answers = state.answers || {}; state.wrong = state.wrong || {};
+
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){} }
+
+let list = [];
+function rebuild(keepKey){
+  const cur = list[state.idx] && list[state.idx].id;
+  list = QUESTIONS.filter(q=>{
+    if(state.ch && q.ch!==state.ch) return false;
+    if(state.type!=='all' && q.type!==state.type) return false;
+    if(state.onlyWrong && !state.wrong[q.id]) return false;
+    return true;
+  });
+  if(keepKey){ const k=list.findIndex(q=>q.id===cur); state.idx = k>=0?k:0; }
+  else state.idx = Math.min(state.idx, Math.max(0,list.length-1));
+  if(state.idx<0) state.idx=0;
+}
+
+function stats(){
+  let done=0, ok=0;
+  QUESTIONS.forEach(q=>{
+    const a=state.answers[q.id];
+    if(a && a.done){ done++; if(a.ok) ok++; }
+  });
+  return {done, ok, total:QUESTIONS.length, wrong:Object.keys(state.wrong).length};
+}
+
+function syncChips(){
+  const s=stats();
+  document.getElementById('c-done').textContent=s.done;
+  document.getElementById('c-all').textContent=s.total;
+  document.getElementById('c-rate').textContent = s.done? Math.round(s.ok/s.done*100)+'%' : '—';
+  document.getElementById('c-wrong').textContent=s.wrong;
+  const pct = s.done/s.total*100;
+  document.getElementById('progbar').style.width = pct+'%';
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  const q=list[state.idx];
+  const card=document.getElementById('card');
+  const empty=document.getElementById('empty');
+  if(!q){
+    card.style.display='none';
+    if(empty) empty.style.display='block';
+    document.getElementById('pg').textContent='0 / 0';
+    document.getElementById('btn-prev').disabled=true;
+    document.getElementById('btn-next').disabled=true;
+    syncChips();
+    return;
+  }
+  card.style.display='block';
+  if(empty) empty.style.display='none';
+  const exp=document.getElementById('exp');
+  exp.className='exp'; exp.innerHTML='';
+  const ans=state.answers[q.id]||{sel:[],done:false,ok:false};
+  const head=document.getElementById('qhead');
+  let tags='<span class="qno">第 '+state.idx+1+' 题</span>';
+  tags+='<span class="tag">第 '+q.ch+' 章</span>';
+  tags+='<span class="tag sec">'+q.sec+'</span>';
+  tags+='<span class="tag'+(q.type==='multi'?' multi':'')+'">'+(q.type==='multi'?'多选题（可多选）':'单选题')+'</span>';
+  if(ans.done) tags+='<span class="tag '+(ans.ok?'state-ok':'state-bad')+'">'+(ans.ok?'已答对':'已答错')+'</span>';
+  head.innerHTML=tags;
+
+  document.getElementById('qtext').innerHTML=fmt(q.q);
+
+  const opts=document.getElementById('opts');
+  opts.innerHTML='';
+  q.o.forEach((text,ix)=>{
+    const d=document.createElement('div');
+    let cls='opt';
+    if(ans.done){
+      cls+=' locked';
+      if(q.a.includes(ix)) cls+=' ok';
+      else if(ans.sel.includes(ix)) cls+=' bad';
+    }else if(ans.sel.includes(ix)) cls+=' sel';
+    d.className=cls;
+    d.innerHTML='<div class="k">'+'ABCDEF'[ix]+'</div><div class="v">'+fmt(text)+'</div>';
+    if(!ans.done) d.onclick=()=>pick(q,ix);
+    opts.appendChild(d);
+  });
+
+  const acts=document.getElementById('acts');
+  acts.innerHTML='';
+  if(!ans.done){
+    if(q.type==='multi'){
+      const b=document.createElement('button');
+      b.className='btn primary'; b.textContent='提交答案';
+      b.disabled = ans.sel.length===0;
+      b.onclick=()=>submit(q);
+      acts.appendChild(b);
+      const h=document.createElement('span'); h.className='hint';
+      h.textContent='多选题：选好后点“提交答案”（可用键盘 A—F 多选）';
+      acts.appendChild(h);
+    }else{
+      const h=document.createElement('span'); h.className='hint';
+      h.textContent='单选题：点击选项即判定（也可按键盘 A—F）';
+      acts.appendChild(h);
+    }
+  }else{
+    const b=document.createElement('button');
+    b.className='btn primary'; b.textContent = state.idx>=list.length-1 ? '完成' : '下一题 →';
+    b.onclick=()=>{ if(state.idx<list.length-1) go(1); };
+    acts.appendChild(b);
+    const r=document.createElement('button');
+    r.className='btn line'; r.textContent='重做这题';
+    r.onclick=()=>{ delete state.answers[q.id]; save(); render(); };
+    acts.appendChild(r);
+    if(state.wrong[q.id]){
+      const w=document.createElement('span'); w.className='hint';
+      w.textContent='已加入错题本'; acts.appendChild(w);
+    }
+  }
+
+  if(ans.done){
+    exp.className='exp show';
+    const okTxt='<div class="t ok">✓ 回答正确</div>';
+    const badTxt='<div class="t bad">✗ 回答错误　正确答案：'+
+      q.a.map(i=>'ABCDEF'[i]).join('、')+'</div>';
+    exp.innerHTML=(ans.ok?okTxt:badTxt)+'<div>'+fmt(q.e)+'</div>';
+  }
+
+  document.getElementById('pg').textContent=(state.idx+1)+' / '+list.length;
+  document.getElementById('btn-prev').disabled = state.idx<=0;
+  document.getElementById('btn-next').disabled = state.idx>=list.length-1;
+  syncChips();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function pick(q,ix){
+  const a = state.answers[q.id] || {sel:[],done:false,ok:false};
+  if(a.done) return;
+  if(q.type==='single'){
+    a.sel=[ix]; state.answers[q.id]=a; judge(q);
+  }else{
+    const k=a.sel.indexOf(ix);
+    if(k>=0) a.sel.splice(k,1); else a.sel.push(ix);
+    state.answers[q.id]=a; save(); render();
+  }
+}
+
+function submit(q){ judge(q); }
+
+function judge(q){
+  const a=state.answers[q.id]||{sel:[]};
+  const sel=[...a.sel].sort().join(',');
+  const right=[...q.a].sort().join(',');
+  const ok = sel===right;
+  a.done=true; a.ok=ok; state.answers[q.id]=a;
+  if(ok){ delete state.wrong[q.id]; } else { state.wrong[q.id]=1; }
+  save(); render();
+}
+
+function go(d){
+  const t=state.idx+d;
+  if(t<0||t>=list.length) return;
+  state.idx=t; save(); render();
+}
+
+/* ---------------- sheet ---------------- */
+function buildSheet(){
+  const body=document.getElementById('sheet-body');
+  body.innerHTML='';
+  const groups={1:[],2:[],3:[]};
+  list.forEach((q,i)=>groups[q.ch].push({q,i}));
+  Object.keys(groups).forEach(ch=>{
+    if(!groups[ch].length) return;
+    const g=document.createElement('div');
+    g.className='grp'; g.textContent='第 '+ch+' 章 · '+groups[ch].length+' 题';
+    body.appendChild(g);
+    const grid=document.createElement('div'); grid.className='grid';
+    groups[ch].forEach(({q,i})=>{
+      const b=document.createElement('button');
+      b.textContent=i+1;
+      const a=state.answers[q.id];
+      if(a&&a.done) b.className=a.ok?'ok':'bad';
+      if(i===state.idx) b.classList.add('cur');
+      b.onclick=()=>{ state.idx=i; save(); render(); closeSheet(); };
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+  });
+  document.getElementById('sheet-sub').textContent='共 '+list.length+' 题';
+}
+function openSheet(){ buildSheet(); document.getElementById('mask').classList.add('on');
+  document.getElementById('sheet').classList.add('on'); }
+function closeSheet(){ document.getElementById('mask').classList.remove('on');
+  document.getElementById('sheet').classList.remove('on'); }
+
+/* ---------------- events ---------------- */
+document.getElementById('seg-ch').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  [...e.currentTarget.children].forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.ch=+b.dataset.ch; state.idx=0; state.onlyWrong=false; save(); rebuild(); render();
+};
+document.getElementById('seg-type').onclick=e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  [...e.currentTarget.children].forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); state.type=b.dataset.type; state.idx=0; save(); rebuild(); render();
+};
+document.getElementById('btn-prev').onclick=()=>go(-1);
+document.getElementById('btn-next').onclick=()=>go(1);
+document.getElementById('btn-sheet').onclick=openSheet;
+document.getElementById('btn-close').onclick=closeSheet;
+document.getElementById('mask').onclick=closeSheet;
+document.getElementById('btn-continue').onclick=closeSheet;
+document.getElementById('btn-reset').onclick=()=>{
+  if(!confirm('清空所有作答记录与错题本？此操作不可撤销。')) return;
+  state.answers={}; state.wrong={}; state.idx=0; save(); closeSheet(); rebuild(); render();
+};
+document.getElementById('btn-wrong').onclick=()=>{
+  state.onlyWrong=!state.onlyWrong;
+  document.getElementById('btn-wrong').textContent = state.onlyWrong?'显示全部':'错题本';
+  state.idx=0; rebuild(); render();
+};
+
+document.addEventListener('keydown',e=>{
+  const q=list[state.idx]; if(!q) return;
+  const k=e.key.toUpperCase();
+  const idx='ABCDEF'.indexOf(k);
+  const ans=state.answers[q.id]||{sel:[],done:false};
+  if(idx>=0 && idx<q.o.length){ e.preventDefault(); if(!ans.done) pick(q,idx); return; }
+  if(k==='ENTER'){ e.preventDefault();
+    if(ans.done){ go(1); } else if(q.type==='multi' && ans.sel.length) submit(q);
+    return; }
+  if(k==='ARROWRIGHT'||k==='N'){ e.preventDefault(); go(1); }
+  if(k==='ARROWLEFT'||k==='P'){ e.preventDefault(); go(-1); }
+});
+
+/* ---------------- boot ---------------- */
+window.addEventListener('error', function(e){
+  var b=document.getElementById('boot-error');
+  if(b){ b.style.display='block'; b.textContent='脚本出错：'+(e && e.message ? e.message : e); }
+});
+if(state.onlyWrong){
+  const w=document.getElementById('btn-wrong'); if(w) w.textContent='显示全部';
+}
+try{ rebuild(); render(); }
+catch(err){
+  const b=document.getElementById('boot-error');
+  if(b){ b.style.display='block'; b.textContent='初始化失败：'+err.message+'（可尝试清除本站数据后刷新）'; }
+  throw err;
+}
+</script>
+</body>
+</html>
